@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SITTUYIN — 3D Burmese Chess</title>
+  <link rel="stylesheet" href="./styles/theme.css" />
+  <link rel="stylesheet" href="./styles/game.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.174.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.174.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+</head>
+<body data-production="true">
+  <div id="app-root" class="prod-mode">
+    <div id="viewport-host" class="viewport-fullscreen">
+      <canvas id="webgl-canvas"></canvas>
+    </div>
+    <div id="game-ui-root"></div>
+  </div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

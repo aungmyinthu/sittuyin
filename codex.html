@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sittuyin Codex — 3D Chess Characters & Burmese Strategy</title>
+  <link rel="stylesheet" href="./styles/kobra.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.174.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.174.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body class="codex-body" data-production="true">
+  <!-- Mobile Sticky Top Header -->
+  <header class="k-mobile-bar">
+    <div class="k-brand-left">
+      <div class="k-brand-name">Sittuyin Codex</div>
+    </div>
+    <div style="display:flex;gap:6px;align-items:center;">
+      <a class="k-btn k-btn-primary k-btn-sm" id="codex-mobile-menu-link" href="./index.html?mode=menu#menu">← Main Menu</a>
+      <button class="k-btn k-btn-secondary k-btn-sm" id="k-mobile-menu-btn">Sections</button>
+      <a class="k-close-btn sm" id="codex-mobile-close-btn" href="./index.html?mode=menu#menu" title="Close Codex & Return to Main Menu" aria-label="Close Codex">✕</a>
+    </div>
+  </header>
+
+  <div class="k-drawer-backdrop" id="k-drawer-backdrop"></div>
+
+  <div class="k-app-shell">
+    <!-- Left Kobra Sidebar with Signature Dotted Rule -->
+    <aside class="k-sidebar" id="k-sidebar">
+      <div class="k-sidebar-rule k-dotted-v"></div>
+
+      <div class="k-brand">
+        <a class="k-brand-left" href="./index.html?mode=menu#menu">
+          <div>
+            <span class="k-brand-name">Sittuyin 3D</span>
+            <span class="k-brand-sub">မြန်မာ့စစ်တုရင် လမ်းညွှန်</span>
+          </div>
+        </a>
+        <span class="k-kbd">3D</span>
+      </div>
+
+      <div class="k-dotted-h"></div>
+
+      <nav class="k-nav-group">
+        <div class="k-nav-cat"><span class="k-cat-dot gold"></span>Chess Characters (အကောင်များ)</div>
+        <div id="sidebar-piece-links"></div>
+      </nav>
+
+      <nav class="k-nav-group">
+        <div class="k-nav-cat"><span class="k-cat-dot emerald"></span>Burmese Strategy (နည်းဗျူဟာ)</div>
+        <div id="sidebar-strategy-links"></div>
+      </nav>
+
+      <div class="k-sidebar-footer">
+        <div class="k-dotted-h"></div>
+        <a class="k-btn k-btn-primary" href="./index.html?mode=menu#menu">Play 3D Sittuyin</a>
+        <a class="k-btn k-btn-secondary" id="codex-sidebar-menu-btn" href="./index.html?mode=menu#menu">← Back to Main Menu</a>
+        <a class="k-btn k-btn-secondary" id="codex-studio-link" href="./index.html?mode=editor">Open 3D Studio Editor</a>
+      </div>
+    </aside>
+
+    <!-- Main Scrollable Content -->
+    <main class="k-main">
+      <!-- TOP NAVIGATION BAR WITH MAIN MENU & CLOSE BUTTON -->
+      <div class="k-codex-topbar">
+        <a class="k-btn k-btn-secondary k-btn-sm" id="codex-back-menu-btn" href="./index.html?mode=menu#menu">← Main Menu · မူလစာမျက်နှာ</a>
+        <a class="k-close-btn" id="codex-close-btn" href="./index.html?mode=menu#menu" title="Close Codex & Return to Main Menu (Esc)" aria-label="Close Codex">✕</a>
+      </div>
+
+      <!-- SECTION 1: 3D SPINNING CHESS CHARACTERS + MOVE PREVIEW -->
+      <section id="section-characters">
+        <div class="k-sec-head">
+          <h2 class="k-sec-title">
+            <span class="k-cat-dot gold"></span>
+            Chess Characters · စစ်တုရင် အကောင်များ
+          </h2>
+          <div class="k-lang-seg" role="group" aria-label="Language filter">
+            <button class="k-lang-btn active" data-lang="both">EN + မြန်မာ</button>
+            <button class="k-lang-btn" data-lang="mm">မြန်မာ</button>
+            <button class="k-lang-btn" data-lang="en">English</button>
+          </div>
+        </div>
+
+        <div class="codex-piece-pills" id="codex-piece-pills"></div>
+
+        <div class="codex-stage-grid">
+          <!-- LEFT: LIVE 3D SPINNING PIECE VIEWPORT -->
+          <div class="k-surface stage-card">
+            <div class="stage-canvas-wrap">
+              <canvas id="codex-3d-canvas"></canvas>
+              <div class="stage-top-badges">
+                <span class="k-badge" id="stage-piece-badge">King · မင်းကြီး (9.5 cm)</span>
+                <span class="k-badge">Drag to Orbit</span>
+              </div>
+            </div>
+            <div class="stage-controls">
+              <div class="stage-ctrl-group">
+                <button class="stage-chip active" id="btn-toggle-spin">Spin: ON</button>
+              </div>
+              <span class="k-mono" style="font-size:11px;color:var(--k-fg-faint);">Drag to orbit</span>
+            </div>
+          </div>
+
+          <!-- RIGHT: CHARACTER DESCRIPTION & MOVE PREVIEW -->
+          <div class="k-surface info-card" id="codex-piece-info"></div>
+        </div>
+      </section>
+
+      <div class="k-dotted-h" style="margin-top:46px;"></div>
+
+      <!-- SECTION 2: FAMOUS BURMESE SITTUYIN STRATEGIES -->
+      <section id="section-strategy">
+        <div class="k-sec-head">
+          <h2 class="k-sec-title">
+            <span class="k-cat-dot emerald"></span>
+            Famous Burmese Chess Strategies · နာမည်ကြီး မြန်မာ့စစ်တုရင် နည်းဗျူဟာများ
+          </h2>
+        </div>
+
+        <div class="strategy-grid" id="codex-strategy-grid"></div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="./src/codex/codexApp.js"></script>
+</body>
+</html>

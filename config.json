@@ -1,0 +1,2643 @@
+{
+  "version": "1.1.0",
+  "theme": "teak-lacquer",
+  "modelPreset": "heritage-konbaung",
+  "presetSplitSides": {
+    "heritage-konbaung": false,
+    "royal-pagoda": true
+  },
+  "deletedPresets": [
+    "modern-sculpted"
+  ],
+  "graphics": "HIGH",
+  "showSuggestionRings": true,
+  "cameraPreset": "perspective3d",
+  "menuSpinSpeed": 0.1,
+  "menuUI": {
+    "titleText": "",
+    "titleMmText": "",
+    "useBannerImage": true,
+    "bannerWidthPct": 22,
+    "bannerHeightPx": 237,
+    "bannerOffsetX": -20,
+    "bannerOffsetY": -180,
+    "bannerRadiusPx": 0,
+    "bannerMarginBottomPx": 44,
+    "bannerFit": "cover",
+    "labels": {
+      "pve": "Player vs AI",
+      "pvp": "Multiplayer",
+      "training": "Training & Formations",
+      "codex": "Learn",
+      "strategy": "Strategy",
+      "theme": "Theme",
+      "guide": "Quick Rules",
+      "stats": "Stats",
+      "editor": "3D Studio Editor",
+      "webEditor": "Web & UI Editor"
+    },
+    "visibleItems": {
+      "pve": true,
+      "pvp": true,
+      "training": true,
+      "codex": true,
+      "strategy": true,
+      "theme": true,
+      "guide": true,
+      "stats": true
+    },
+    "buttonImageMode": "bg-cover",
+    "menuBgFit": "cover",
+    "menuBgOverlayOpacity": 0,
+    "borderWidthPx": 0,
+    "mediaRefs": {
+      "titleBanner": "img_my5zl4rl_csn9",
+      "menuBg": "img_my5zjac7_h6qe",
+      "winBanner": "img_my6awv0s_1r65",
+      "loseBanner": null,
+      "drawBanner": null,
+      "loadingGif": null
+    },
+    "buttonStyles": {
+      "pve": {
+        "showIcon": false,
+        "iconName": "cpu",
+        "imageMode": "bg-cover",
+        "padY": 13,
+        "padX": 19,
+        "radius": 7,
+        "borderWidth": 0,
+        "fontSize": 13.5,
+        "fontWeight": 500,
+        "hoverEffect": "glow",
+        "normal": {
+          "bg": "#000000",
+          "bgOpacity": 0,
+          "text": "#4d0000",
+          "border": "#3a3a3d",
+          "imgId": "img_my6138il_8h01"
+        },
+        "hover": {
+          "bg": "#f5f5f5",
+          "bgOpacity": 0,
+          "text": "#590808",
+          "border": "#cfa046",
+          "imgId": "img_my613ew4_mw9u"
+        },
+        "active": {
+          "bg": "#d4d4d4",
+          "bgOpacity": 1,
+          "text": "#111111",
+          "border": "#e0ae53",
+          "imgId": null
+        },
+        "textAlign": "center",
+        "imgFit": "fill"
+      },
+      "pvp": {
+        "showIcon": false,
+        "iconName": "users",
+        "imageMode": "bg-cover",
+        "padY": 12,
+        "padX": 15,
+        "radius": 7,
+        "borderWidth": 0,
+        "fontSize": 13.5,
+        "fontWeight": 500,
+        "hoverEffect": "glow",
+        "normal": {
+          "bg": "#242424",
+          "bgOpacity": 1,
+          "text": "#4d0000",
+          "border": "#3a3a3d",
+          "imgId": "img_my6138il_8h01"
+        },
+        "hover": {
+          "bg": "#303034",
+          "bgOpacity": 1,
+          "text": "#590808",
+          "border": "#cfa046",
+          "imgId": "img_my613ew4_mw9u"
+        },
+        "active": {
+          "bg": "#1b1b1e",
+          "bgOpacity": 1,
+          "text": "#270c0c",
+          "border": "#e0ae53",
+          "imgId": null
+        },
+        "textAlign": "center",
+        "imgFit": "fill"
+      },
+      "training": {
+        "showIcon": false,
+        "iconName": "sparkles",
+        "imageMode": "bg-cover",
+        "padY": 12,
+        "padX": 15,
+        "radius": 7,
+        "borderWidth": 0,
+        "fontSize": 13.5,
+        "fontWeight": 500,
+        "hoverEffect": "glow",
+        "normal": {
+          "bg": "#242424",
+          "bgOpacity": 1,
+          "text": "#4d0000",
+          "border": "#3a3a3d",
+          "imgId": "img_my6138il_8h01"
+        },
+        "hover": {
+          "bg": "#303034",
+          "bgOpacity": 1,
+          "text": "#590808",
+          "border": "#cfa046",
+          "imgId": "img_my613ew4_mw9u"
+        },
+        "active": {
+          "bg": "#1b1b1e",
+          "bgOpacity": 1,
+          "text": "#170808",
+          "border": "#e0ae53",
+          "imgId": null
+        },
+        "textAlign": "center",
+        "imgFit": "fill"
+      },
+      "guide": {
+        "showIcon": false,
+        "iconName": "book",
+        "imageMode": "bg-cover",
+        "padY": 12,
+        "padX": 15,
+        "radius": 7,
+        "borderWidth": 0,
+        "fontSize": 14,
+        "fontWeight": 500,
+        "hoverEffect": "glow",
+        "normal": {
+          "bg": "#242424",
+          "bgOpacity": 1,
+          "text": "#4d0000",
+          "border": "#3a3a3d",
+          "imgId": "img_my61iqiz_8gbb"
+        },
+        "hover": {
+          "bg": "#303034",
+          "bgOpacity": 1,
+          "text": "#321515",
+          "border": "#cfa046",
+          "imgId": null
+        },
+        "active": {
+          "bg": "#1b1b1e",
+          "bgOpacity": 1,
+          "text": "#311717",
+          "border": "#e0ae53",
+          "imgId": null
+        },
+        "textAlign": "center",
+        "imgFit": "contain"
+      },
+      "stats": {
+        "showIcon": false,
+        "iconName": "trophy",
+        "imageMode": "bg-cover",
+        "padY": 12,
+        "padX": 15,
+        "radius": 7,
+        "borderWidth": 0,
+        "fontSize": 14,
+        "fontWeight": 500,
+        "hoverEffect": "glow",
+        "normal": {
+          "bg": "#242424",
+          "bgOpacity": 1,
+          "text": "#4d0000",
+          "border": "#3a3a3d",
+          "imgId": "img_my61iqiz_8gbb"
+        },
+        "hover": {
+          "bg": "#303034",
+          "bgOpacity": 1,
+          "text": "#321515",
+          "border": "#cfa046",
+          "imgId": null
+        },
+        "active": {
+          "bg": "#1b1b1e",
+          "bgOpacity": 1,
+          "text": "#311717",
+          "border": "#e0ae53",
+          "imgId": null
+        },
+        "textAlign": "center",
+        "imgFit": "contain"
+      },
+      "theme": {
+        "showIcon": false,
+        "iconName": "palette",
+        "imageMode": "bg-cover",
+        "padY": 12,
+        "padX": 15,
+        "radius": 7,
+        "borderWidth": 0,
+        "fontSize": 14,
+        "fontWeight": 500,
+        "hoverEffect": "glow",
+        "normal": {
+          "bg": "#242424",
+          "bgOpacity": 1,
+          "text": "#4d0000",
+          "border": "#3a3a3d",
+          "imgId": "img_my61iqiz_8gbb"
+        },
+        "hover": {
+          "bg": "#303034",
+          "bgOpacity": 1,
+          "text": "#321515",
+          "border": "#cfa046",
+          "imgId": null
+        },
+        "active": {
+          "bg": "#1b1b1e",
+          "bgOpacity": 1,
+          "text": "#311717",
+          "border": "#e0ae53",
+          "imgId": null
+        },
+        "textAlign": "center",
+        "imgFit": "contain"
+      },
+      "codex": {
+        "showIcon": false,
+        "iconName": "box",
+        "imageMode": "bg-cover",
+        "padY": 12,
+        "padX": 15,
+        "radius": 7,
+        "borderWidth": 0,
+        "fontSize": 14,
+        "fontWeight": 500,
+        "hoverEffect": "glow",
+        "normal": {
+          "bg": "#242424",
+          "bgOpacity": 1,
+          "text": "#4d0000",
+          "border": "#3a3a3d",
+          "imgId": "img_my61eait_w4d3"
+        },
+        "hover": {
+          "bg": "#303034",
+          "bgOpacity": 1,
+          "text": "#590808",
+          "border": "#cfa046",
+          "imgId": "img_my61eg1x_ew6e"
+        },
+        "active": {
+          "bg": "#1b1b1e",
+          "bgOpacity": 1,
+          "text": "#311717",
+          "border": "#e0ae53",
+          "imgId": null
+        },
+        "textAlign": "center",
+        "imgFit": "contain"
+      },
+      "strategy": {
+        "showIcon": false,
+        "iconName": "book",
+        "imageMode": "bg-cover",
+        "padY": 12,
+        "padX": 15,
+        "radius": 7,
+        "borderWidth": 0,
+        "fontSize": 14,
+        "fontWeight": 500,
+        "hoverEffect": "glow",
+        "normal": {
+          "bg": "#242424",
+          "bgOpacity": 1,
+          "text": "#4d0000",
+          "border": "#3a3a3d",
+          "imgId": "img_my61eait_w4d3"
+        },
+        "hover": {
+          "bg": "#303034",
+          "bgOpacity": 1,
+          "text": "#590808",
+          "border": "#cfa046",
+          "imgId": "img_my61eg1x_ew6e"
+        },
+        "active": {
+          "bg": "#1b1b1e",
+          "bgOpacity": 1,
+          "text": "#311717",
+          "border": "#e0ae53",
+          "imgId": null
+        },
+        "textAlign": "center",
+        "imgFit": "contain"
+      }
+    },
+    "googleFont": "IBM Plex Serif",
+    "titleFont": "Cinzel",
+    "bodyFont": "IBM Plex Serif",
+    "fontSizePx": 18,
+    "titleSizePx": 31,
+    "fontWeight": 700,
+    "fontStyle": "normal",
+    "textDecoration": "none",
+    "letterSpacingPx": 0,
+    "textAlign": "center",
+    "textTransform": "none",
+    "textColor": "#ffffff",
+    "textShadowEnabled": true,
+    "textShadowColor": "#976a1c",
+    "textShadowOpacity": 0.4,
+    "textShadowX": 0,
+    "textShadowY": 1,
+    "textShadowBlur": 4,
+    "boxWidthPx": 488,
+    "boxHeightPx": 650,
+    "cardPosX": "center",
+    "cardPosY": "center",
+    "cardEdgePadPx": 32,
+    "cardOffsetXPx": 0,
+    "cardOffsetYPx": 0,
+    "boxPaddingPx": 34,
+    "boxPadTopPx": 24,
+    "boxPadBottomPx": 24,
+    "boxPadLeftPx": 24,
+    "boxPadRightPx": 24,
+    "boxJustify": "flex-start",
+    "btnGroupWidthPct": 73,
+    "btnGroupPadY": 0,
+    "btnGroupPadX": 0,
+    "btnGroupGapPx": 18,
+    "btnGroupOffsetY": -80,
+    "btnPaddingPx": 12,
+    "btnPaddingXPx": 15,
+    "borderRadiusPx": 7,
+    "overallRadiusPx": 7,
+    "bgColor": "#2a1818",
+    "bgOpacity": 1,
+    "bgBlurPx": 17,
+    "borderColor": "#1f0f0f",
+    "modalStyle": {
+      "bgColor": "#262626",
+      "bgOpacity": 0.94,
+      "bgBlurPx": 19,
+      "bgImageId": "img_my4m28uz_xees",
+      "bgFit": "cover",
+      "bgOverlayOpacity": 0.76,
+      "borderColor": "#3a3a3a",
+      "borderWidthPx": 0,
+      "borderRadiusPx": 6,
+      "headerTextColor": "#f4f4f5",
+      "labelColor": "#b4b4bc",
+      "textColor": "#ededed",
+      "widthPx": 490,
+      "wideWidthPx": 700,
+      "padTopPx": 16,
+      "padBottomPx": 16,
+      "padLeftPx": 16,
+      "padRightPx": 16,
+      "btnNormalImgId": "img_my6096rj_q15i",
+      "btnHoverImgId": "img_my60apky_zep8",
+      "btnImgFit": "contain",
+      "btnBgColor": "#e5e5e5",
+      "btnTextColor": "#000000",
+      "btnBorderColor": "#ffffff",
+      "btnBorderWidthPx": 0,
+      "btnHoverBgColor": "#f5f5f5",
+      "btnHoverTextColor": "#111111",
+      "btnHoverBorderColor": "#e0ae53",
+      "btnRadiusPx": 12,
+      "btnPadY": 12,
+      "btnPadX": 16,
+      "btnFontSizePx": 14,
+      "btnShowIcons": true,
+      "btnTextShadowEnabled": false,
+      "btnTextShadowColor": "#000000",
+      "btnTextShadowOpacity": 0.72,
+      "btnTextShadowX": 0,
+      "btnTextShadowY": 1,
+      "btnTextShadowBlur": 4,
+      "resetBtnBgColor": "#3b1c1e",
+      "resetBtnHoverBgColor": "#5c2427",
+      "resetBtnTextColor": "#281a1a",
+      "resetBtnHoverTextColor": "#481919",
+      "resetBtnBorderEnabled": false,
+      "resetBtnBorderColor": "#000000",
+      "segActiveImgId": null,
+      "segImgFit": "fill",
+      "segBgColor": "#222226",
+      "segTextColor": "#a8a8b2",
+      "segActiveBgColor": "#3a3a42",
+      "segActiveTextColor": "#f2c86b",
+      "segBorderColor": "#38383f",
+      "segActiveBorderColor": "#e0ae53",
+      "segRadiusPx": 8,
+      "segPadY": 7,
+      "fieldBgColor": "#1b1b1e",
+      "fieldTextColor": "#ededed",
+      "fieldBorderColor": "#3a3a42",
+      "fieldRadiusPx": 8,
+      "fieldPadY": 8,
+      "cardBgImgId": "img_my4m28uz_xees",
+      "cardBgOverlayOpacity": 0.54,
+      "cardBgColor": "#202022",
+      "cardHoverBgColor": "#28282b",
+      "cardBorderColor": "#2f1b09",
+      "cardActiveBorderColor": "#e0ae53",
+      "cardRadiusPx": 12
+    },
+    "resultPopup": {
+      "cardWidthPx": 440,
+      "cardHeightPx": 210,
+      "cardJustify": "center",
+      "cardBgColor": "#191919",
+      "cardBgOpacity": 0,
+      "cardBgBlurPx": 23,
+      "cardBgImgId": "img_my6azt6j_0h0k",
+      "winCardBgImgId": "img_my6bm47t_trhd",
+      "loseCardBgImgId": "img_my6aesgo_i5us",
+      "drawCardBgImgId": "img_my6bnnt7_rjsc",
+      "winCardBgColor": "#1c1814",
+      "loseCardBgColor": "#1d1414",
+      "drawCardBgColor": "#181a1e",
+      "winCardBorderColor": "#cfa046",
+      "loseCardBorderColor": "#b94a4a",
+      "drawCardBorderColor": "#6b7280",
+      "cardBgFit": "fill",
+      "cardBgOverlayOpacity": 0.72,
+      "cardBgGradientPreset": "bottom-dark",
+      "cardBgGradientAngle": 185,
+      "cardBorderColor": "#3a3a3a",
+      "cardBorderWidthPx": 0,
+      "cardRadiusPx": 3,
+      "padTopPx": 102,
+      "padBottomPx": 28,
+      "padLeftPx": 28,
+      "padRightPx": 28,
+      "showBanner": false,
+      "bannerHeightPx": 220,
+      "bannerFit": "fill",
+      "bannerRadiusPx": 12,
+      "bannerOffsetY": 0,
+      "titleSizePx": 26,
+      "titleShadowEnabled": true,
+      "titleShadowColor": "#803e00",
+      "titleShadowBlur": 16,
+      "winTitle": "VICTORY • အနိုင်ရသည်",
+      "winTitleColor": "#ffcd61",
+      "winSub": "Checkmate! You locked the opponent King.",
+      "loseTitle": "DEFEAT • စစ်ရှုံးသည်",
+      "loseTitleColor": "#ffb3b3",
+      "loseSub": "Your King was locked. Challenge again for a rematch!",
+      "drawTitle": "DRAW • သရေကျသည်",
+      "drawTitleColor": "#d6ddff",
+      "drawSub": "Match ended in a draw (သရေကျသည်).",
+      "subSizePx": 13.5,
+      "subColor": "#dbbb80",
+      "winSubColor": "#f3e5c3",
+      "loseSubColor": "#e6c5c5",
+      "drawSubColor": "#d4d4d8",
+      "rematchLabel": "Rematch",
+      "exitLabel": "Exit",
+      "btnNormalImgId": "img_my61iqiz_8gbb",
+      "btnHoverImgId": "img_my61eg1x_ew6e",
+      "btnImgFit": "fill",
+      "btnPrimaryBg": "#e0ae53",
+      "btnPrimaryText": "#171717",
+      "btnSecondaryBg": "#27272a",
+      "btnSecondaryText": "#1a1414",
+      "btnRadiusPx": 12,
+      "btnPadY": 11,
+      "btnPadX": 16
+    }
+  },
+  "loadingUI": {
+    "mode": "code",
+    "codePreset": "gold-progress",
+    "customHtml": "<div class=\"custom-loader-ring\"></div>",
+    "customCss": ".custom-loader-ring { width: 44px; height: 44px; border: 3px solid rgba(255,255,255,0.16); border-top-color: #e5e5e5; border-radius: 50%; animation: sittuyin-spin 0.8s linear infinite; }",
+    "text": "Loading Sittuyin",
+    "showText": true,
+    "sizePx": 86,
+    "bgColor": "#121111",
+    "bgOpacity": 0.92,
+    "bgImageId": null,
+    "bgFit": "cover",
+    "bgImageOverlayOpacity": 0.34,
+    "barTrackColor": "#5c4724",
+    "barTrackOpacity": 0.94,
+    "barFillStart": "#9c6a17",
+    "barFillMid": "#ffe699",
+    "barFillEnd": "#e0ae53",
+    "barWidthPx": 310,
+    "barHeightPx": 4,
+    "accentColor": "#e0ae53",
+    "textColor": "#ca903f"
+  },
+  "codexUI": {
+    "brandName": "",
+    "brandSub": "မြန်မာ့စစ်တုရင် လမ်းညွှန်",
+    "brandBadge": "3D",
+    "playBtnText": "Play 3D Sittuyin",
+    "charactersTitle": "Chess Characters · စစ်တုရင် အကောင်များ",
+    "strategyTitle": "Famous Burmese Chess Strategies · နာမည်ကြီး မြန်မာ့စစ်တုရင် နည်းဗျူဟာများ",
+    "showSidebar": true,
+    "showSidebarRule": true,
+    "showPlayCta": true,
+    "sidebarWidthPx": 264,
+    "sidebarPaddingPx": 18,
+    "sidebarTextColor": "#ededed",
+    "sidebarActiveBg": "#2b2b2e",
+    "sidebarActiveText": "#ffffff",
+    "sidebarBorderColor": "#303030",
+    "sidebarBgOverlayOpacity": 0.55,
+    "ctaBgColor": "#e5e5e5",
+    "ctaTextColor": "#171717",
+    "ctaRadiusPx": 999,
+    "navCharsTitle": "Chess Characters (အကောင်များ)",
+    "navStratTitle": "Burmese Strategy (နည်းဗျူဟာ)",
+    "showCharactersSection": true,
+    "showStrategySection": true,
+    "canvasBgColor": "#191919",
+    "canvasBgImageId": null,
+    "canvasBgOverlayOpacity": 0.45,
+    "sidebarBgColor": "#171717",
+    "sidebarBgImageId": null,
+    "cardBgColor": "#1c1c1c",
+    "cardBgImageId": null,
+    "cardBorderColor": "#303030",
+    "cardBorderWidthPx": 1,
+    "cardRadiusPx": 7,
+    "textColor": "#ededed",
+    "accentGold": "#e0ae53",
+    "accentEmerald": "#34d399",
+    "pieceOverrides": {
+      "K": {}
+    },
+    "strategyOverrides": {
+      "myin-set": {},
+      "min-gyi-pone": {},
+      "sin-set": {},
+      "yahta-break": {},
+      "endgame-counting": {}
+    }
+  },
+  "cursor": {
+    "preset": "custom",
+    "sizePx": 32,
+    "hotspotX": 4,
+    "hotspotY": 4,
+    "stages": {
+      "default": {
+        "enabled": true,
+        "imgId": null,
+        "hotspotX": 4,
+        "hotspotY": 4
+      },
+      "pointer": {
+        "enabled": true,
+        "imgId": "img_my6bpogp_abd6",
+        "hotspotX": 8,
+        "hotspotY": 4
+      },
+      "grab": {
+        "enabled": true,
+        "imgId": "img_my6bpogp_abd6",
+        "hotspotX": 16,
+        "hotspotY": 16
+      },
+      "grabbing": {
+        "enabled": true,
+        "imgId": "img_my6bpogp_abd6",
+        "hotspotX": 16,
+        "hotspotY": 16
+      }
+    }
+  },
+  "presetNameOverrides": {
+    "royal-pagoda": "Nyaung Yan",
+    "heritage-konbaung": "Konbaung"
+  },
+  "music": {
+    "enabled": true,
+    "source": "files",
+    "youtubeUrl": "https://youtube.com/playlist?list=PLLWTWqu7RY1zMGXcUO61ZlzxtikOWltaC&si=Xaai-Sg8vo9HqHNN",
+    "youtubeOpacity": 0,
+    "volume": 0.14,
+    "fadeInSec": 2,
+    "fadeOutSec": 2,
+    "loop": true,
+    "shuffle": false,
+    "autoPlay": false,
+    "playlist": [
+      {
+        "id": "trk_my6bc8br_8z2e",
+        "name": "Project_1.ogg",
+        "assetPath": "assets/music/trk_my6bc8br_8z2e_Project_1.ogg"
+      }
+    ]
+  },
+  "soundFX": {
+    "volume": 1,
+    "fadeMusicOnResult": false,
+    "slots": {
+      "moveLand": null,
+      "captureHit": null,
+      "checkAlert": "assets/audio/sfx_checkAlert_noti.ogg",
+      "winAudio": "assets/audio/sfx_winAudio_win.ogg",
+      "loseAudio": "assets/audio/sfx_loseAudio_lose.ogg",
+      "drawAudio": "assets/audio/sfx_drawAudio_draw.ogg"
+    }
+  },
+  "gameplayUI": {
+    "sidebarSide": "right",
+    "playerCardsPos": "top",
+    "cameraBarPos": "bottom-left",
+    "showMoveLog": true,
+    "showTimers": true,
+    "showCaptured": true,
+    "showCheckToast": true,
+    "showTelemetry": false,
+    "hudScale": 1.2,
+    "edgePaddingPx": 20,
+    "style": {
+      "useCustomStyle": true,
+      "bgColor": "#191919",
+      "bgOpacity": 0.08,
+      "bgBlurPx": 7,
+      "bgImageId": null,
+      "bgFit": "cover",
+      "bgOverlayOpacity": 0.45,
+      "borderColor": "#3a3a3a",
+      "borderWidthPx": 0,
+      "borderRadiusPx": 7,
+      "panelPaddingPx": 6,
+      "textColor": "#ededed",
+      "fontSizePx": 13,
+      "btnShowIcons": true,
+      "btnPadY": 6,
+      "btnPadX": 11,
+      "btnRadius": 7,
+      "btnBorderWidth": 1,
+      "btnBorderColor": "#3a3a3d",
+      "btnBgColor": "#232325",
+      "btnHoverBgColor": "#2f2f34",
+      "btnTextColor": "#e4e4e7",
+      "btnHoverTextColor": "#ffffff",
+      "btnNormalImgId": null,
+      "btnHoverImgId": null
+    }
+  },
+  "mediaLibrary": [
+    {
+      "id": "img_my4m28uz_xees",
+      "name": "Remove_art_and_grid_375382b8.jpg",
+      "mimeType": "image/jpeg"
+    },
+    {
+      "id": "img_my5zjac7_h6qe",
+      "name": "card.png",
+      "mimeType": "image/png"
+    },
+    {
+      "id": "img_my5zl4rl_csn9",
+      "name": "Untitled-1.png",
+      "mimeType": "image/png"
+    },
+    {
+      "id": "img_my6096rj_q15i",
+      "name": "btn.png",
+      "mimeType": "image/png"
+    },
+    {
+      "id": "img_my60apky_zep8",
+      "name": "hover btn.png",
+      "mimeType": "image/png"
+    },
+    {
+      "id": "img_my6138il_8h01",
+      "name": "btn.png",
+      "mimeType": "image/png"
+    },
+    {
+      "id": "img_my613ew4_mw9u",
+      "name": "hover btn.png",
+      "mimeType": "image/png"
+    },
+    {
+      "id": "img_my61eait_w4d3",
+      "name": "sbtn.png",
+      "mimeType": "image/png"
+    },
+    {
+      "id": "img_my61eg1x_ew6e",
+      "name": "hsbtn.png",
+      "mimeType": "image/png"
+    },
+    {
+      "id": "img_my61iqiz_8gbb",
+      "name": "ssbtn.png",
+      "mimeType": "image/png"
+    },
+    {
+      "id": "img_my6aesgo_i5us",
+      "name": "Ruined_village_in_thick_fog_7aeed3e8.jpg",
+      "mimeType": "image/jpeg"
+    },
+    {
+      "id": "img_my6awv0s_1r65",
+      "name": "Create_digital_illustration_back…_47f544ea.jpg",
+      "mimeType": "image/jpeg"
+    },
+    {
+      "id": "img_my6azt6j_0h0k",
+      "name": "Burmese_helmet_and_broken_sword_e00e579e.jpg",
+      "mimeType": "image/jpeg"
+    },
+    {
+      "id": "img_my6bm47t_trhd",
+      "name": "Change_to_peaceful_scene_sky_027c22bf.jpg",
+      "mimeType": "image/jpeg"
+    },
+    {
+      "id": "img_my6bnnt7_rjsc",
+      "name": "Mandalay_Palace_at_night_4cc4a1de.jpg",
+      "mimeType": "image/jpeg"
+    },
+    {
+      "id": "img_my6bpogp_abd6",
+      "name": "cursor.png",
+      "mimeType": "image/png"
+    }
+  ],
+  "cameraSettings": {
+    "defaultMatchPreset": "playerRed",
+    "transitionDurationMs": 700,
+    "transitionEasing": "easeInOutCubic",
+    "orbitSpeed": 1,
+    "panSpeed": 1,
+    "zoomSpeed": 1,
+    "presets": {
+      "perspective3d": {
+        "id": "perspective3d",
+        "label": "3D View",
+        "ortho": false,
+        "fov": 38,
+        "pos": [
+          0,
+          0.44,
+          0.46
+        ],
+        "target": [
+          0,
+          0.01,
+          0
+        ]
+      },
+      "topDown2d": {
+        "id": "topDown2d",
+        "label": "2D Top-Down",
+        "ortho": true,
+        "fov": 35,
+        "pos": [
+          0,
+          0.72,
+          0.0001
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ]
+      },
+      "playerRed": {
+        "id": "playerRed",
+        "label": "Red View",
+        "ortho": false,
+        "fov": 38,
+        "pos": [
+          -0.011,
+          0.435,
+          0.537
+        ],
+        "target": [
+          -0.011,
+          -0.031,
+          0.038
+        ]
+      },
+      "playerBlack": {
+        "id": "playerBlack",
+        "label": "Black View",
+        "ortho": false,
+        "fov": 38,
+        "pos": [
+          0,
+          0.4,
+          -0.44
+        ],
+        "target": [
+          0,
+          0.01,
+          0.01
+        ]
+      },
+      "eyeLevel": {
+        "id": "eyeLevel",
+        "label": "Eye-Level",
+        "ortho": false,
+        "fov": 34,
+        "pos": [
+          0.22,
+          0.14,
+          0.42
+        ],
+        "target": [
+          0,
+          0.04,
+          0
+        ]
+      }
+    }
+  },
+  "gridCalibration": {
+    "gridWidthCm": 36.2,
+    "gridDepthCm": 36.2,
+    "lockAspect": true,
+    "offsetXCm": 0,
+    "offsetZCm": 0,
+    "surfaceYCm": 0,
+    "rotationDeg": 0,
+    "pieceScale": 1,
+    "showOverlay": false
+  },
+  "presetGridCalibrations": {
+    "royal-pagoda": {
+      "gridWidthCm": 38.6,
+      "gridDepthCm": 38.6,
+      "lockAspect": true,
+      "offsetXCm": 0,
+      "offsetZCm": 0,
+      "surfaceYCm": 0,
+      "rotationDeg": 0,
+      "pieceScale": 1,
+      "showOverlay": false
+    },
+    "heritage-konbaung": {
+      "gridWidthCm": 36.2,
+      "gridDepthCm": 36.2,
+      "lockAspect": true,
+      "offsetXCm": 0,
+      "offsetZCm": 0,
+      "surfaceYCm": 0,
+      "rotationDeg": 0,
+      "pieceScale": 1,
+      "showOverlay": false
+    }
+  },
+  "lightingPreset": "custom",
+  "lighting": {
+    "id": "studio-heritage",
+    "label": "Studio Heritage",
+    "bgColor": "#141414",
+    "hdri": {
+      "exposure": 1.12,
+      "blur": 0.15,
+      "yaw": 35,
+      "pitch": 0,
+      "bgVisible": false
+    },
+    "key": {
+      "enabled": true,
+      "type": "directional",
+      "castShadow": true,
+      "color": "#fff1db",
+      "intensity": 0.85,
+      "azimuthDeg": 104,
+      "elevationDeg": 58,
+      "distance": 0.95,
+      "angleDeg": 71,
+      "penumbra": 0.76,
+      "pos": [
+        0.488,
+        0.806,
+        -0.122
+      ],
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "shadowSoftness": 2.5,
+      "shadowBias": -0.0004
+    },
+    "fill": {
+      "enabled": true,
+      "type": "directional",
+      "castShadow": false,
+      "color": "#ffb875",
+      "intensity": 0.85,
+      "azimuthDeg": 164,
+      "elevationDeg": 23,
+      "distance": 0.72,
+      "angleDeg": 58,
+      "penumbra": 0.7,
+      "pos": [
+        0.183,
+        0.281,
+        -0.637
+      ],
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "shadowSoftness": 2,
+      "shadowBias": -0.0005
+    },
+    "rim": {
+      "enabled": true,
+      "type": "directional",
+      "castShadow": false,
+      "color": "#ffd394",
+      "intensity": 0.35,
+      "azimuthDeg": 191,
+      "elevationDeg": 40,
+      "distance": 0.78,
+      "angleDeg": 50,
+      "penumbra": 0.65,
+      "pos": [
+        -0.114,
+        0.501,
+        -0.587
+      ],
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "shadowSoftness": 2,
+      "shadowBias": -0.0005
+    },
+    "ambient": {
+      "enabled": true,
+      "skyColor": "#f7e9d7",
+      "groundColor": "#2b1e14",
+      "intensity": 0.7
+    }
+  },
+  "capturePreset": "heritage-knockback",
+  "capture": {
+    "id": "heritage-knockback",
+    "label": "Heritage Metal Weight (Bounce)",
+    "moveDurationMs": 720,
+    "attackDurationMs": 850,
+    "arcHeightCm": 7,
+    "impactDelayMs": 600,
+    "knockbackDistCm": 7,
+    "tiltAngleDeg": 92,
+    "easing": "easeInOutQuart",
+    "gravityStrength": 1.65,
+    "pieceWeightKg": 3.8,
+    "bounceHeightMm": 2,
+    "bounceCount": 2,
+    "settleWobbleDeg": 0.8
+  },
+  "playerThemes": {
+    "red": {
+      "shader": "wooden",
+      "color": "#e5dac3",
+      "hueShiftDeg": 56,
+      "saturation": 0.04,
+      "brightness": 0.78,
+      "tintIntensity": 0.16,
+      "masterMode": "tint-preserve",
+      "masterEnabled": true
+    },
+    "black": {
+      "shader": "wooden",
+      "color": "#a95223",
+      "hueShiftDeg": 42,
+      "saturation": 0.5,
+      "brightness": 0.64,
+      "tintIntensity": 0.1,
+      "masterMode": "tint-preserve",
+      "masterEnabled": true
+    }
+  },
+  "floorSurface": {
+    "mode": "glb",
+    "widthM": 1.5,
+    "depthM": 1.5,
+    "yOffsetCm": -3.65
+  },
+  "masterLayers": {
+    "board": false,
+    "sideBoards": false,
+    "floorSurface": false,
+    "redPiece": true,
+    "blackPiece": true
+  },
+  "presetMasterLayers": {
+    "royal-pagoda": {
+      "board": false,
+      "sideBoards": false,
+      "floorSurface": false,
+      "redPiece": false,
+      "blackPiece": false
+    },
+    "heritage-konbaung": {
+      "board": false,
+      "sideBoards": false,
+      "floorSurface": false,
+      "redPiece": true,
+      "blackPiece": true
+    }
+  },
+  "pbrOverrides": {
+    "board": {
+      "shaderPreset": "wooden",
+      "color": "#ffffff",
+      "tintIntensity": 0.76,
+      "hueShiftDeg": 0,
+      "saturation": 1,
+      "brightness": 1,
+      "masterMode": "tint-preserve",
+      "overwriteGlbMaterials": false,
+      "uvTileU": 1,
+      "uvTileV": 1,
+      "uvOffsetX": 0,
+      "uvOffsetY": 0,
+      "uvRotationDeg": 0,
+      "uvWrap": "repeat",
+      "roughness": 0.52,
+      "metalness": 0.04,
+      "normalScale": 1.1,
+      "bumpScale": 0.0025,
+      "aoIntensity": 1,
+      "clearcoat": 0.35,
+      "clearcoatRoughness": 0.28,
+      "emissive": "#000000",
+      "emissiveIntensity": 0
+    },
+    "sideBoards": {
+      "shaderPreset": "wooden",
+      "color": "#e5dac3",
+      "tintIntensity": 0,
+      "hueShiftDeg": -180,
+      "saturation": 0,
+      "brightness": 0.2,
+      "masterMode": "tint-preserve",
+      "overwriteGlbMaterials": false,
+      "uvTileU": 1,
+      "uvTileV": 1,
+      "uvOffsetX": 0,
+      "uvOffsetY": 0,
+      "uvRotationDeg": 0,
+      "uvWrap": "repeat",
+      "roughness": 0,
+      "metalness": 0.05,
+      "normalScale": 0.75,
+      "bumpScale": 0.0014,
+      "aoIntensity": 0,
+      "clearcoat": 0.78,
+      "clearcoatRoughness": 0.16,
+      "emissive": "#000000",
+      "emissiveIntensity": 0.03
+    },
+    "floorSurface": {
+      "shaderPreset": "stone",
+      "color": "#e5dac3",
+      "tintIntensity": 0,
+      "hueShiftDeg": -127,
+      "saturation": 0.48,
+      "brightness": 1.76,
+      "masterMode": "tint-preserve",
+      "overwriteGlbMaterials": false,
+      "uvTileU": 3,
+      "uvTileV": 3,
+      "uvOffsetX": 0,
+      "uvOffsetY": 0,
+      "uvRotationDeg": 0,
+      "uvWrap": "repeat",
+      "roughness": 1,
+      "metalness": 0,
+      "normalScale": 3,
+      "bumpScale": 0.0088,
+      "aoIntensity": 1,
+      "clearcoat": 0.02,
+      "clearcoatRoughness": 0.07,
+      "emissive": "#000000",
+      "emissiveIntensity": 0
+    },
+    "redPiece": {
+      "shaderPreset": "wooden",
+      "color": "#e5dac3",
+      "tintIntensity": 0.16,
+      "hueShiftDeg": 56,
+      "saturation": 0.04,
+      "brightness": 0.78,
+      "masterMode": "tint-preserve",
+      "overwriteGlbMaterials": true,
+      "uvTileU": 1,
+      "uvTileV": 1,
+      "uvOffsetX": 0,
+      "uvOffsetY": 0,
+      "uvRotationDeg": 0,
+      "uvWrap": "repeat",
+      "roughness": 0.42,
+      "metalness": 0.03,
+      "normalScale": 3,
+      "bumpScale": 0.012,
+      "aoIntensity": 1.2,
+      "clearcoat": 0.13,
+      "clearcoatRoughness": 0,
+      "emissive": "#140202",
+      "emissiveIntensity": 0.03
+    },
+    "blackPiece": {
+      "shaderPreset": "wooden",
+      "color": "#a95223",
+      "tintIntensity": 0.1,
+      "hueShiftDeg": 42,
+      "saturation": 0.5,
+      "brightness": 0.64,
+      "masterMode": "tint-preserve",
+      "overwriteGlbMaterials": true,
+      "uvTileU": 1,
+      "uvTileV": 1,
+      "uvOffsetX": 0,
+      "uvOffsetY": 0,
+      "uvRotationDeg": 171,
+      "uvWrap": "clamp",
+      "roughness": 0.53,
+      "metalness": 0.2,
+      "normalScale": 0.75,
+      "bumpScale": 0.0014,
+      "aoIntensity": 1.9,
+      "clearcoat": 0.78,
+      "clearcoatRoughness": 0.16,
+      "emissive": "#080605",
+      "emissiveIntensity": 0.03
+    }
+  },
+  "pivotOffsets": {
+    "K": [
+      0,
+      0,
+      0
+    ],
+    "G": [
+      0,
+      0,
+      0
+    ],
+    "E": [
+      0,
+      0,
+      0
+    ],
+    "H": [
+      0,
+      0,
+      0
+    ],
+    "R": [
+      0,
+      0,
+      0
+    ],
+    "P": [
+      0,
+      0,
+      0
+    ],
+    "board": [
+      0,
+      0,
+      0
+    ],
+    "trayLeft": [
+      0,
+      0,
+      0
+    ],
+    "trayRight": [
+      0,
+      0,
+      0
+    ],
+    "floorSurface": [
+      0,
+      0,
+      0
+    ]
+  },
+  "pieceScales": {
+    "K": 0.53,
+    "G": 0.57,
+    "E": 0.57,
+    "H": 0.61,
+    "R": 0.74,
+    "P": 0.76
+  },
+  "pieceRotations": {
+    "red": {
+      "K": 0,
+      "G": 0,
+      "E": 0,
+      "H": 0,
+      "R": 0,
+      "P": 0
+    },
+    "black": {
+      "K": 0,
+      "G": 0,
+      "E": 0,
+      "H": 0,
+      "R": 0,
+      "P": 0
+    }
+  },
+  "presetTransforms": {
+    "royal-pagoda": {
+      "pieceScales": {
+        "K": 0.11,
+        "G": 0.12,
+        "E": 0.14,
+        "H": 0.14,
+        "R": 0.15,
+        "P": 0.22
+      },
+      "pieceRotations": {
+        "red": {
+          "K": 180,
+          "G": 180,
+          "E": 180,
+          "H": 180,
+          "R": 180,
+          "P": 180
+        },
+        "black": {
+          "K": 180,
+          "G": 180,
+          "E": 180,
+          "H": 180,
+          "R": 180,
+          "P": 180
+        }
+      },
+      "pivotOffsets": {
+        "K": [
+          0,
+          0,
+          0
+        ],
+        "G": [
+          0,
+          0,
+          0
+        ],
+        "E": [
+          0,
+          0,
+          0
+        ],
+        "H": [
+          0,
+          0,
+          0
+        ],
+        "R": [
+          0,
+          0,
+          0
+        ],
+        "P": [
+          0,
+          0,
+          0
+        ],
+        "board": [
+          0,
+          0,
+          0
+        ],
+        "trayLeft": [
+          0,
+          0,
+          0
+        ],
+        "trayRight": [
+          0,
+          0,
+          0
+        ],
+        "floorSurface": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "heritage-konbaung": {
+      "pieceScales": {
+        "K": 0.53,
+        "G": 0.57,
+        "E": 0.57,
+        "H": 0.61,
+        "R": 0.74,
+        "P": 0.76
+      },
+      "pieceRotations": {
+        "red": {
+          "K": 0,
+          "G": 0,
+          "E": 0,
+          "H": 0,
+          "R": 0,
+          "P": 0
+        },
+        "black": {
+          "K": 0,
+          "G": 0,
+          "E": 0,
+          "H": 0,
+          "R": 0,
+          "P": 0
+        }
+      },
+      "pivotOffsets": {
+        "K": [
+          0,
+          0,
+          0
+        ],
+        "G": [
+          0,
+          0,
+          0
+        ],
+        "E": [
+          0,
+          0,
+          0
+        ],
+        "H": [
+          0,
+          0,
+          0
+        ],
+        "R": [
+          0,
+          0,
+          0
+        ],
+        "P": [
+          0,
+          0,
+          0
+        ],
+        "board": [
+          0,
+          0,
+          0
+        ],
+        "trayLeft": [
+          0,
+          0,
+          0
+        ],
+        "trayRight": [
+          0,
+          0,
+          0
+        ],
+        "floorSurface": [
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "customAssets": {
+    "hdri": "assets/hdri/IndoorEnvironmentHDRI008_1K_HDR.exr",
+    "models": {
+      "heritage-konbaung.board": "assets/models/board_chess_board.glb",
+      "heritage-konbaung.trayLeft": "assets/models/trayLeft_1side_board.glb",
+      "heritage-konbaung.trayRight": "assets/models/trayRight_side_board.glb",
+      "heritage-konbaung.K": "assets/models/K_king.glb",
+      "heritage-konbaung.G": "assets/models/G_general.glb",
+      "heritage-konbaung.E": "assets/models/E_elephant.glb",
+      "heritage-konbaung.H": "assets/models/H_horse.glb",
+      "heritage-konbaung.R": "assets/models/R_train.glb",
+      "heritage-konbaung.P": "assets/models/P_pawn.glb",
+      "heritage-konbaung.floorSurface": "assets/models/floorSurface_alchemist_carpet.glb",
+      "royal-pagoda.trayLeft": "assets/models/trayLeft_sideboard_rock.glb",
+      "royal-pagoda.trayRight": "assets/models/trayRight_sideboard_rock.glb",
+      "royal-pagoda.red_K": "assets/models/red_K_king.glb",
+      "royal-pagoda.board": "assets/models/board_chessboard_1.glb",
+      "royal-pagoda.red_G": "assets/models/red_G_general.glb",
+      "royal-pagoda.red_E": "assets/models/red_E_elephant.glb",
+      "royal-pagoda.red_H": "assets/models/red_H_horse.glb",
+      "royal-pagoda.red_R": "assets/models/red_R_train.glb",
+      "royal-pagoda.red_P": "assets/models/red_P_soldier.glb",
+      "royal-pagoda.black_K": "assets/models/black_K_kingb.glb",
+      "royal-pagoda.black_G": "assets/models/black_G_generalb.glb",
+      "royal-pagoda.black_E": "assets/models/black_E_elephantb.glb",
+      "royal-pagoda.black_H": "assets/models/black_H_horseb.glb",
+      "royal-pagoda.black_R": "assets/models/black_R_trainb.glb",
+      "royal-pagoda.black_P": "assets/models/black_P_soldierb.glb"
+    },
+    "textures": {
+      "master.blackPiece.map": "assets/textures/master_blackPiece_map_Clay007_1K-JPG_Color.jpg",
+      "glb.trayRight.map": "assets/textures/glb_trayRight_map_Make_realistic_texture_c9d42551.jpg",
+      "glb.trayRight.roughnessMap": "assets/textures/glb_trayRight_roughnessMap_generate_a_roughtness_texture_de2262ab.jpg",
+      "glb.trayRight.normalMap": "assets/textures/glb_trayRight_normalMap_generate_a_normal_texture_98ca004c.jpg",
+      "glb.trayRight.bumpMap": "assets/textures/glb_trayRight_bumpMap_generate_a_bump_texture_0a11ad31.jpg",
+      "glb.trayRight.aoMap": "assets/textures/glb_trayRight_aoMap_generate_a_bump_texture_0a11ad31.jpg",
+      "master.sideBoards.map": "assets/textures/master_sideBoards_map_Top_view_of_wooden_tray_0f87c559.jpg",
+      "glb.trayLeft.map": "assets/textures/glb_trayLeft_map_Make_realistic_texture_c9d42551.jpg",
+      "glb.trayLeft.roughnessMap": "assets/textures/glb_trayLeft_roughnessMap_generate_a_roughtness_texture_de2262ab.jpg",
+      "glb.trayLeft.normalMap": "assets/textures/glb_trayLeft_normalMap_generate_a_normal_texture_98ca004c.jpg",
+      "glb.trayLeft.bumpMap": "assets/textures/glb_trayLeft_bumpMap_generate_a_bump_texture_0a11ad31.jpg",
+      "glb.trayLeft.aoMap": "assets/textures/glb_trayLeft_aoMap_generate_a_bump_texture_0a11ad31.jpg",
+      "master.floorSurface.map": "assets/textures/master_floorSurface_map_generate_a_roughtness_texture_4b4803df.jpg",
+      "master.floorSurface.roughnessMap": "assets/textures/master_floorSurface_roughnessMap_generate_a_roughtness_texture_4b4803df.jpg",
+      "master.floorSurface.normalMap": "assets/textures/master_floorSurface_normalMap_generate_a_normal_texture_60972f9d.jpg"
+    },
+    "menuBg": "assets/ui/menubg_Remove_art_and_grid_375382b8.jpg",
+    "cursor": "assets/ui/cursor_cursor.png"
+  },
+  "exportedAt": "2026-12-27T21:51:23.808Z",
+  "productionAssets": {
+    "customPresets": [],
+    "perGlbUiEdits": {
+      "heritage-konbaung::E": {
+        "selectedMatIndex": -1,
+        "color": "#ffc058",
+        "roughness": 1,
+        "metalness": 1,
+        "normalScale": 1,
+        "bumpScale": 1,
+        "aoIntensity": 1,
+        "clearcoat": 0,
+        "clearcoatRoughness": 0.2,
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "uvTileU": 1,
+        "uvTileV": 1,
+        "uvOffsetX": 0,
+        "uvOffsetY": 0,
+        "uvRotationDeg": 0,
+        "uvWrap": "repeat",
+        "customTexNames": {}
+      },
+      "heritage-konbaung::G": {
+        "selectedMatIndex": -1,
+        "color": "#ffc058",
+        "roughness": 1,
+        "metalness": 1,
+        "normalScale": 1,
+        "bumpScale": 1,
+        "aoIntensity": 1,
+        "clearcoat": 0,
+        "clearcoatRoughness": 0.2,
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "uvTileU": 1,
+        "uvTileV": 1,
+        "uvOffsetX": 0,
+        "uvOffsetY": 0,
+        "uvRotationDeg": 0,
+        "uvWrap": "repeat",
+        "customTexNames": {}
+      },
+      "heritage-konbaung::H": {
+        "selectedMatIndex": -1,
+        "color": "#ffc058",
+        "roughness": 1,
+        "metalness": 1,
+        "normalScale": 1,
+        "bumpScale": 1,
+        "aoIntensity": 1,
+        "clearcoat": 0,
+        "clearcoatRoughness": 0.2,
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "uvTileU": 1,
+        "uvTileV": 1,
+        "uvOffsetX": 0,
+        "uvOffsetY": 0,
+        "uvRotationDeg": 0,
+        "uvWrap": "repeat",
+        "customTexNames": {}
+      },
+      "heritage-konbaung::K": {
+        "selectedMatIndex": -1,
+        "color": "#ffc058",
+        "roughness": 1,
+        "metalness": 1,
+        "normalScale": 1,
+        "bumpScale": 1,
+        "aoIntensity": 1,
+        "clearcoat": 0,
+        "clearcoatRoughness": 0.2,
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "uvTileU": 1,
+        "uvTileV": 1,
+        "uvOffsetX": 0,
+        "uvOffsetY": 0,
+        "uvRotationDeg": 0,
+        "uvWrap": "repeat",
+        "customTexNames": {}
+      },
+      "heritage-konbaung::P": {
+        "selectedMatIndex": -1,
+        "color": "#ffc058",
+        "roughness": 1,
+        "metalness": 1,
+        "normalScale": 1,
+        "bumpScale": 1,
+        "aoIntensity": 1,
+        "clearcoat": 0,
+        "clearcoatRoughness": 0.2,
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "uvTileU": 1,
+        "uvTileV": 1,
+        "uvOffsetX": 0,
+        "uvOffsetY": 0,
+        "uvRotationDeg": 0,
+        "uvWrap": "repeat",
+        "customTexNames": {}
+      },
+      "heritage-konbaung::R": {
+        "selectedMatIndex": -1,
+        "color": "#ffc058",
+        "roughness": 1,
+        "metalness": 1,
+        "normalScale": 1,
+        "bumpScale": 1,
+        "aoIntensity": 1,
+        "clearcoat": 0,
+        "clearcoatRoughness": 0.2,
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "uvTileU": 1,
+        "uvTileV": 1,
+        "uvOffsetX": 0,
+        "uvOffsetY": 0,
+        "uvRotationDeg": 0,
+        "uvWrap": "repeat",
+        "customTexNames": {}
+      },
+      "heritage-konbaung::board": {
+        "selectedMatIndex": -1,
+        "color": "#ffffff",
+        "roughness": 0.98,
+        "metalness": 0.66,
+        "normalScale": 1.3,
+        "bumpScale": 0.012,
+        "aoIntensity": 1.45,
+        "clearcoat": 0,
+        "clearcoatRoughness": 0.2,
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "uvTileU": 1,
+        "uvTileV": 1,
+        "uvOffsetX": 0,
+        "uvOffsetY": 0,
+        "uvRotationDeg": 0,
+        "uvWrap": "clamp",
+        "customTexNames": {}
+      },
+      "heritage-konbaung::floorSurface": {
+        "selectedMatIndex": -1,
+        "color": "#ffffff",
+        "roughness": 0.95,
+        "metalness": 0.62,
+        "normalScale": 0.15,
+        "bumpScale": 1,
+        "aoIntensity": 1,
+        "clearcoat": 0,
+        "clearcoatRoughness": 0.2,
+        "emissive": "#ffffff",
+        "emissiveIntensity": 1,
+        "uvTileU": 1,
+        "uvTileV": 1,
+        "uvOffsetX": 0,
+        "uvOffsetY": 0,
+        "uvRotationDeg": 0,
+        "uvWrap": "repeat",
+        "customTexNames": {}
+      },
+      "heritage-konbaung::trayLeft": {
+        "selectedMatIndex": -1,
+        "color": "#ffffff",
+        "roughness": 1,
+        "metalness": 0.08636400103569031,
+        "normalScale": 0,
+        "bumpScale": 0,
+        "aoIntensity": 1,
+        "clearcoat": 0,
+        "clearcoatRoughness": 0.2,
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "uvTileU": 1,
+        "uvTileV": 1,
+        "uvOffsetX": 0,
+        "uvOffsetY": 0,
+        "uvRotationDeg": 0,
+        "uvWrap": "clamp",
+        "customTexNames": {
+          "aoMap": "generate_a_bump_texture_0a11ad31.jpg",
+          "bumpMap": "generate_a_bump_texture_0a11ad31.jpg",
+          "map": "Make_realistic_texture_c9d42551.jpg",
+          "normalMap": "generate_a_normal_texture_98ca004c.jpg",
+          "roughnessMap": "generate_a_roughtness_texture_de2262ab.jpg"
+        }
+      },
+      "heritage-konbaung::trayRight": {
+        "selectedMatIndex": -1,
+        "color": "#ffffff",
+        "roughness": 1,
+        "metalness": 0.08636400103569031,
+        "normalScale": 0,
+        "bumpScale": 0,
+        "aoIntensity": 1,
+        "clearcoat": 0,
+        "clearcoatRoughness": 0.2,
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "uvTileU": 1,
+        "uvTileV": 1,
+        "uvOffsetX": 0,
+        "uvOffsetY": 0,
+        "uvRotationDeg": 0,
+        "uvWrap": "clamp",
+        "customTexNames": {
+          "aoMap": "generate_a_bump_texture_0a11ad31.jpg",
+          "bumpMap": "generate_a_bump_texture_0a11ad31.jpg",
+          "map": "Make_realistic_texture_c9d42551.jpg",
+          "normalMap": "generate_a_normal_texture_98ca004c.jpg",
+          "roughnessMap": "generate_a_roughtness_texture_de2262ab.jpg"
+        }
+      },
+      "royal-pagoda::black_E": {
+        "selectedMatIndex": -1,
+        "color": "#ffffff",
+        "roughness": 0.38181817531585693,
+        "metalness": 0.5954545736312866,
+        "normalScale": 1,
+        "bumpScale": 1,
+        "aoIntensity": 1,
+        "clearcoat": 0,
+        "clearcoatRoughness": 0.2,
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "uvTileU": 1,
+        "uvTileV": 1,
+        "uvOffsetX": 0,
+        "uvOffsetY": 0,
+        "uvRotationDeg": 0,
+        "uvWrap": "repeat",
+        "customTexNames": {}
+      },
+      "royal-pagoda::black_G": {
+        "selectedMatIndex": -1,
+        "color": "#ffffff",
+        "roughness": 0.38181817531585693,
+        "metalness": 0.5954545736312866,
+        "normalScale": 1,
+        "bumpScale": 1,
+        "aoIntensity": 1,
+        "clearcoat": 0,
+        "clearcoatRoughness": 0.2,
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "uvTileU": 1,
+        "uvTileV": 1,
+        "uvOffsetX": 0,
+        "uvOffsetY": 0,
+        "uvRotationDeg": 0,
+        "uvWrap": "repeat",
+        "customTexNames": {}
+      },
+      "royal-pagoda::black_H": {
+        "selectedMatIndex": -1,
+        "color": "#ffffff",
+        "roughness": 0.38181817531585693,
+        "metalness": 0.5954545736312866,
+        "normalScale": 1,
+        "bumpScale": 1,
+        "aoIntensity": 1,
+        "clearcoat": 0,
+        "clearcoatRoughness": 0.2,
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "uvTileU": 1,
+        "uvTileV": 1,
+        "uvOffsetX": 0,
+        "uvOffsetY": 0,
+        "uvRotationDeg": 0,
+        "uvWrap": "repeat",
+        "customTexNames": {}
+      },
+      "royal-pagoda::black_K": {
+        "selectedMatIndex": -1,
+        "color": "#ffffff",
+        "roughness": 0.47,
+        "metalness": 0.74,
+        "normalScale": 1,
+        "bumpScale": 1,
+        "aoIntensity": 1,
+        "clearcoat": 0,
+        "clearcoatRoughness": 0.2,
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "uvTileU": 1,
+        "uvTileV": 1,
+        "uvOffsetX": 0,
+        "uvOffsetY": 0,
+        "uvRotationDeg": 0,
+        "uvWrap": "repeat",
+        "customTexNames": {}
+      },
+      "royal-pagoda::black_P": {
+        "selectedMatIndex": -1,
+        "color": "#ffffff",
+        "roughness": 0.38181817531585693,
+        "metalness": 0.5954545736312866,
+        "normalScale": 1,
+        "bumpScale": 1,
+        "aoIntensity": 1,
+        "clearcoat": 0,
+        "clearcoatRoughness": 0.2,
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "uvTileU": 1,
+        "uvTileV": 1,
+        "uvOffsetX": 0,
+        "uvOffsetY": 0,
+        "uvRotationDeg": 0,
+        "uvWrap": "repeat",
+        "customTexNames": {}
+      },
+      "royal-pagoda::black_R": {
+        "selectedMatIndex": -1,
+        "color": "#ffffff",
+        "roughness": 0.38181817531585693,
+        "metalness": 0.5954545736312866,
+        "normalScale": 1,
+        "bumpScale": 1,
+        "aoIntensity": 1,
+        "clearcoat": 0,
+        "clearcoatRoughness": 0.2,
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "uvTileU": 1,
+        "uvTileV": 1,
+        "uvOffsetX": 0,
+        "uvOffsetY": 0,
+        "uvRotationDeg": 0,
+        "uvWrap": "repeat",
+        "customTexNames": {}
+      },
+      "royal-pagoda::board": {
+        "selectedMatIndex": -1,
+        "color": "#ffffff",
+        "roughness": 1,
+        "metalness": 0,
+        "normalScale": 2.45,
+        "bumpScale": 1,
+        "aoIntensity": 1,
+        "clearcoat": 0,
+        "clearcoatRoughness": 0.2,
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "uvTileU": 1,
+        "uvTileV": 1,
+        "uvOffsetX": 0,
+        "uvOffsetY": 0,
+        "uvRotationDeg": 0,
+        "uvWrap": "clamp",
+        "customTexNames": {}
+      },
+      "royal-pagoda::red_E": {
+        "selectedMatIndex": -1,
+        "color": "#ffffff",
+        "roughness": 0.46,
+        "metalness": 0.75,
+        "normalScale": 1,
+        "bumpScale": 1,
+        "aoIntensity": 1,
+        "clearcoat": 0,
+        "clearcoatRoughness": 0.2,
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "uvTileU": 1,
+        "uvTileV": 1,
+        "uvOffsetX": 0,
+        "uvOffsetY": 0,
+        "uvRotationDeg": 0,
+        "uvWrap": "repeat",
+        "customTexNames": {}
+      },
+      "royal-pagoda::red_G": {
+        "selectedMatIndex": -1,
+        "color": "#ffffff",
+        "roughness": 0.45,
+        "metalness": 0.75,
+        "normalScale": 1,
+        "bumpScale": 1,
+        "aoIntensity": 1,
+        "clearcoat": 0,
+        "clearcoatRoughness": 0.2,
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "uvTileU": 1,
+        "uvTileV": 1,
+        "uvOffsetX": 0,
+        "uvOffsetY": 0,
+        "uvRotationDeg": 0,
+        "uvWrap": "repeat",
+        "customTexNames": {}
+      },
+      "royal-pagoda::red_H": {
+        "selectedMatIndex": -1,
+        "color": "#ffffff",
+        "roughness": 0.45,
+        "metalness": 0.75,
+        "normalScale": 1,
+        "bumpScale": 1,
+        "aoIntensity": 1,
+        "clearcoat": 0,
+        "clearcoatRoughness": 0.2,
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "uvTileU": 1,
+        "uvTileV": 1,
+        "uvOffsetX": 0,
+        "uvOffsetY": 0,
+        "uvRotationDeg": 0,
+        "uvWrap": "repeat",
+        "customTexNames": {}
+      },
+      "royal-pagoda::red_K": {
+        "selectedMatIndex": -1,
+        "color": "#ffffff",
+        "roughness": 0.44,
+        "metalness": 0.75,
+        "normalScale": 1,
+        "bumpScale": 1,
+        "aoIntensity": 1,
+        "clearcoat": 0,
+        "clearcoatRoughness": 0.2,
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "uvTileU": 1,
+        "uvTileV": 1,
+        "uvOffsetX": 0,
+        "uvOffsetY": 0,
+        "uvRotationDeg": 0,
+        "uvWrap": "repeat",
+        "customTexNames": {}
+      },
+      "royal-pagoda::red_P": {
+        "selectedMatIndex": -1,
+        "color": "#ffffff",
+        "roughness": 0.47,
+        "metalness": 0.74,
+        "normalScale": 1,
+        "bumpScale": 1,
+        "aoIntensity": 1,
+        "clearcoat": 0,
+        "clearcoatRoughness": 0.2,
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "uvTileU": 1,
+        "uvTileV": 1,
+        "uvOffsetX": 0,
+        "uvOffsetY": 0,
+        "uvRotationDeg": 0,
+        "uvWrap": "repeat",
+        "customTexNames": {}
+      },
+      "royal-pagoda::red_R": {
+        "selectedMatIndex": -1,
+        "color": "#ffffff",
+        "roughness": 0.42,
+        "metalness": 0.76,
+        "normalScale": 1,
+        "bumpScale": 1,
+        "aoIntensity": 1,
+        "clearcoat": 0,
+        "clearcoatRoughness": 0.2,
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "uvTileU": 1,
+        "uvTileV": 1,
+        "uvOffsetX": 0,
+        "uvOffsetY": 0,
+        "uvRotationDeg": 0,
+        "uvWrap": "repeat",
+        "customTexNames": {}
+      },
+      "royal-pagoda::trayLeft": {
+        "selectedMatIndex": -1,
+        "color": "#ffffff",
+        "roughness": 1,
+        "metalness": 0,
+        "normalScale": 1.95,
+        "bumpScale": 1,
+        "aoIntensity": 1,
+        "clearcoat": 0,
+        "clearcoatRoughness": 0.2,
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "uvTileU": 1,
+        "uvTileV": 1,
+        "uvOffsetX": 0,
+        "uvOffsetY": 0,
+        "uvRotationDeg": 0,
+        "uvWrap": "repeat",
+        "customTexNames": {}
+      },
+      "royal-pagoda::trayRight": {
+        "selectedMatIndex": -1,
+        "color": "#ffffff",
+        "roughness": 1,
+        "metalness": 0,
+        "normalScale": 2.65,
+        "bumpScale": 1,
+        "aoIntensity": 1,
+        "clearcoat": 0,
+        "clearcoatRoughness": 0.2,
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "uvTileU": 1,
+        "uvTileV": 1,
+        "uvOffsetX": 0,
+        "uvOffsetY": 0,
+        "uvRotationDeg": 0,
+        "uvWrap": "repeat",
+        "customTexNames": {}
+      }
+    },
+    "files": [
+      {
+        "path": "assets/models/heritage-konbaung_E_elephant.glb",
+        "name": "elephant.glb",
+        "mimeType": "application/octet-stream",
+        "kind": "glb",
+        "meta": {
+          "presetId": "heritage-konbaung",
+          "slotKey": "E"
+        }
+      },
+      {
+        "path": "assets/models/heritage-konbaung_G_general.glb",
+        "name": "general.glb",
+        "mimeType": "application/octet-stream",
+        "kind": "glb",
+        "meta": {
+          "presetId": "heritage-konbaung",
+          "slotKey": "G"
+        }
+      },
+      {
+        "path": "assets/models/heritage-konbaung_H_horse.glb",
+        "name": "horse.glb",
+        "mimeType": "application/octet-stream",
+        "kind": "glb",
+        "meta": {
+          "presetId": "heritage-konbaung",
+          "slotKey": "H"
+        }
+      },
+      {
+        "path": "assets/models/heritage-konbaung_K_king.glb",
+        "name": "king.glb",
+        "mimeType": "application/octet-stream",
+        "kind": "glb",
+        "meta": {
+          "presetId": "heritage-konbaung",
+          "slotKey": "K"
+        }
+      },
+      {
+        "path": "assets/models/heritage-konbaung_P_pawn.glb",
+        "name": "pawn.glb",
+        "mimeType": "application/octet-stream",
+        "kind": "glb",
+        "meta": {
+          "presetId": "heritage-konbaung",
+          "slotKey": "P"
+        }
+      },
+      {
+        "path": "assets/models/heritage-konbaung_R_train.glb",
+        "name": "train.glb",
+        "mimeType": "application/octet-stream",
+        "kind": "glb",
+        "meta": {
+          "presetId": "heritage-konbaung",
+          "slotKey": "R"
+        }
+      },
+      {
+        "path": "assets/models/heritage-konbaung_board_chess_board.glb",
+        "name": "chess_board.glb",
+        "mimeType": "application/octet-stream",
+        "kind": "glb",
+        "meta": {
+          "presetId": "heritage-konbaung",
+          "slotKey": "board"
+        }
+      },
+      {
+        "path": "assets/models/heritage-konbaung_floorSurface_alchemist_carpet.glb",
+        "name": "alchemist_carpet.glb",
+        "mimeType": "application/octet-stream",
+        "kind": "glb",
+        "meta": {
+          "presetId": "heritage-konbaung",
+          "slotKey": "floorSurface"
+        }
+      },
+      {
+        "path": "assets/models/heritage-konbaung_trayLeft_1side_board.glb",
+        "name": "1side_board.glb",
+        "mimeType": "application/octet-stream",
+        "kind": "glb",
+        "meta": {
+          "presetId": "heritage-konbaung",
+          "slotKey": "trayLeft"
+        }
+      },
+      {
+        "path": "assets/models/heritage-konbaung_trayRight_side_board.glb",
+        "name": "side_board.glb",
+        "mimeType": "application/octet-stream",
+        "kind": "glb",
+        "meta": {
+          "presetId": "heritage-konbaung",
+          "slotKey": "trayRight"
+        }
+      },
+      {
+        "path": "assets/models/royal-pagoda_black_E_elephantb.glb",
+        "name": "elephantb.glb",
+        "mimeType": "application/octet-stream",
+        "kind": "glb",
+        "meta": {
+          "presetId": "royal-pagoda",
+          "slotKey": "black_E"
+        }
+      },
+      {
+        "path": "assets/models/royal-pagoda_black_G_generalb.glb",
+        "name": "generalb.glb",
+        "mimeType": "application/octet-stream",
+        "kind": "glb",
+        "meta": {
+          "presetId": "royal-pagoda",
+          "slotKey": "black_G"
+        }
+      },
+      {
+        "path": "assets/models/royal-pagoda_black_H_horseb.glb",
+        "name": "horseb.glb",
+        "mimeType": "application/octet-stream",
+        "kind": "glb",
+        "meta": {
+          "presetId": "royal-pagoda",
+          "slotKey": "black_H"
+        }
+      },
+      {
+        "path": "assets/models/royal-pagoda_black_K_kingb.glb",
+        "name": "kingb.glb",
+        "mimeType": "application/octet-stream",
+        "kind": "glb",
+        "meta": {
+          "presetId": "royal-pagoda",
+          "slotKey": "black_K"
+        }
+      },
+      {
+        "path": "assets/models/royal-pagoda_black_P_soldierb.glb",
+        "name": "soldierb.glb",
+        "mimeType": "application/octet-stream",
+        "kind": "glb",
+        "meta": {
+          "presetId": "royal-pagoda",
+          "slotKey": "black_P"
+        }
+      },
+      {
+        "path": "assets/models/royal-pagoda_black_R_trainb.glb",
+        "name": "trainb.glb",
+        "mimeType": "application/octet-stream",
+        "kind": "glb",
+        "meta": {
+          "presetId": "royal-pagoda",
+          "slotKey": "black_R"
+        }
+      },
+      {
+        "path": "assets/models/royal-pagoda_board_chessboard_1.glb",
+        "name": "chessboard 1.glb",
+        "mimeType": "application/octet-stream",
+        "kind": "glb",
+        "meta": {
+          "presetId": "royal-pagoda",
+          "slotKey": "board"
+        }
+      },
+      {
+        "path": "assets/models/royal-pagoda_red_E_elephant.glb",
+        "name": "elephant.glb",
+        "mimeType": "application/octet-stream",
+        "kind": "glb",
+        "meta": {
+          "presetId": "royal-pagoda",
+          "slotKey": "red_E"
+        }
+      },
+      {
+        "path": "assets/models/royal-pagoda_red_G_general.glb",
+        "name": "general.glb",
+        "mimeType": "application/octet-stream",
+        "kind": "glb",
+        "meta": {
+          "presetId": "royal-pagoda",
+          "slotKey": "red_G"
+        }
+      },
+      {
+        "path": "assets/models/royal-pagoda_red_H_horse.glb",
+        "name": "horse.glb",
+        "mimeType": "application/octet-stream",
+        "kind": "glb",
+        "meta": {
+          "presetId": "royal-pagoda",
+          "slotKey": "red_H"
+        }
+      },
+      {
+        "path": "assets/models/royal-pagoda_red_K_king.glb",
+        "name": "king.glb",
+        "mimeType": "application/octet-stream",
+        "kind": "glb",
+        "meta": {
+          "presetId": "royal-pagoda",
+          "slotKey": "red_K"
+        }
+      },
+      {
+        "path": "assets/models/royal-pagoda_red_P_soldier.glb",
+        "name": "soldier.glb",
+        "mimeType": "application/octet-stream",
+        "kind": "glb",
+        "meta": {
+          "presetId": "royal-pagoda",
+          "slotKey": "red_P"
+        }
+      },
+      {
+        "path": "assets/models/royal-pagoda_red_R_train.glb",
+        "name": "train.glb",
+        "mimeType": "application/octet-stream",
+        "kind": "glb",
+        "meta": {
+          "presetId": "royal-pagoda",
+          "slotKey": "red_R"
+        }
+      },
+      {
+        "path": "assets/models/royal-pagoda_trayLeft_sideboard_rock.glb",
+        "name": "sideboard rock.glb",
+        "mimeType": "application/octet-stream",
+        "kind": "glb",
+        "meta": {
+          "presetId": "royal-pagoda",
+          "slotKey": "trayLeft"
+        }
+      },
+      {
+        "path": "assets/models/royal-pagoda_trayRight_sideboard_rock.glb",
+        "name": "sideboard rock.glb",
+        "mimeType": "application/octet-stream",
+        "kind": "glb",
+        "meta": {
+          "presetId": "royal-pagoda",
+          "slotKey": "trayRight"
+        }
+      },
+      {
+        "path": "assets/hdri/IndoorEnvironmentHDRI008_1K_HDR.exr",
+        "name": "IndoorEnvironmentHDRI008_1K_HDR.exr",
+        "mimeType": "application/octet-stream",
+        "kind": "hdri",
+        "meta": {}
+      },
+      {
+        "path": "assets/media/img_my4m28uz_xees_Remove_art_and_grid_375382b8.jpg",
+        "name": "Remove_art_and_grid_375382b8.jpg",
+        "mimeType": "image/jpeg",
+        "kind": "ui-media",
+        "meta": {
+          "id": "img_my4m28uz_xees"
+        }
+      },
+      {
+        "path": "assets/media/img_my5zjac7_h6qe_card.png",
+        "name": "card.png",
+        "mimeType": "image/png",
+        "kind": "ui-media",
+        "meta": {
+          "id": "img_my5zjac7_h6qe"
+        }
+      },
+      {
+        "path": "assets/media/img_my5zl4rl_csn9_Untitled-1.png",
+        "name": "Untitled-1.png",
+        "mimeType": "image/png",
+        "kind": "ui-media",
+        "meta": {
+          "id": "img_my5zl4rl_csn9"
+        }
+      },
+      {
+        "path": "assets/media/img_my6096rj_q15i_btn.png",
+        "name": "btn.png",
+        "mimeType": "image/png",
+        "kind": "ui-media",
+        "meta": {
+          "id": "img_my6096rj_q15i"
+        }
+      },
+      {
+        "path": "assets/media/img_my60apky_zep8_hover_btn.png",
+        "name": "hover btn.png",
+        "mimeType": "image/png",
+        "kind": "ui-media",
+        "meta": {
+          "id": "img_my60apky_zep8"
+        }
+      },
+      {
+        "path": "assets/media/img_my6138il_8h01_btn.png",
+        "name": "btn.png",
+        "mimeType": "image/png",
+        "kind": "ui-media",
+        "meta": {
+          "id": "img_my6138il_8h01"
+        }
+      },
+      {
+        "path": "assets/media/img_my613ew4_mw9u_hover_btn.png",
+        "name": "hover btn.png",
+        "mimeType": "image/png",
+        "kind": "ui-media",
+        "meta": {
+          "id": "img_my613ew4_mw9u"
+        }
+      },
+      {
+        "path": "assets/media/img_my61eait_w4d3_sbtn.png",
+        "name": "sbtn.png",
+        "mimeType": "image/png",
+        "kind": "ui-media",
+        "meta": {
+          "id": "img_my61eait_w4d3"
+        }
+      },
+      {
+        "path": "assets/media/img_my61eg1x_ew6e_hsbtn.png",
+        "name": "hsbtn.png",
+        "mimeType": "image/png",
+        "kind": "ui-media",
+        "meta": {
+          "id": "img_my61eg1x_ew6e"
+        }
+      },
+      {
+        "path": "assets/media/img_my61iqiz_8gbb_ssbtn.png",
+        "name": "ssbtn.png",
+        "mimeType": "image/png",
+        "kind": "ui-media",
+        "meta": {
+          "id": "img_my61iqiz_8gbb"
+        }
+      },
+      {
+        "path": "assets/media/img_my6aesgo_i5us_Ruined_village_in_thick_fog_7aeed3e8.jpg",
+        "name": "Ruined_village_in_thick_fog_7aeed3e8.jpg",
+        "mimeType": "image/jpeg",
+        "kind": "ui-media",
+        "meta": {
+          "id": "img_my6aesgo_i5us"
+        }
+      },
+      {
+        "path": "assets/media/img_my6awv0s_1r65_Create_digital_illustration_back__47f544ea.jpg",
+        "name": "Create_digital_illustration_back…_47f544ea.jpg",
+        "mimeType": "image/jpeg",
+        "kind": "ui-media",
+        "meta": {
+          "id": "img_my6awv0s_1r65"
+        }
+      },
+      {
+        "path": "assets/media/img_my6azt6j_0h0k_Burmese_helmet_and_broken_sword_e00e579e.jpg",
+        "name": "Burmese_helmet_and_broken_sword_e00e579e.jpg",
+        "mimeType": "image/jpeg",
+        "kind": "ui-media",
+        "meta": {
+          "id": "img_my6azt6j_0h0k"
+        }
+      },
+      {
+        "path": "assets/media/img_my6bm47t_trhd_Change_to_peaceful_scene_sky_027c22bf.jpg",
+        "name": "Change_to_peaceful_scene_sky_027c22bf.jpg",
+        "mimeType": "image/jpeg",
+        "kind": "ui-media",
+        "meta": {
+          "id": "img_my6bm47t_trhd"
+        }
+      },
+      {
+        "path": "assets/media/img_my6bnnt7_rjsc_Mandalay_Palace_at_night_4cc4a1de.jpg",
+        "name": "Mandalay_Palace_at_night_4cc4a1de.jpg",
+        "mimeType": "image/jpeg",
+        "kind": "ui-media",
+        "meta": {
+          "id": "img_my6bnnt7_rjsc"
+        }
+      },
+      {
+        "path": "assets/media/img_my6bpogp_abd6_cursor.png",
+        "name": "cursor.png",
+        "mimeType": "image/png",
+        "kind": "ui-media",
+        "meta": {
+          "id": "img_my6bpogp_abd6"
+        }
+      },
+      {
+        "path": "assets/music/trk_my6bc8br_8z2e_Project_1.ogg",
+        "name": "Project_1.ogg",
+        "mimeType": "audio/ogg",
+        "kind": "music",
+        "meta": {
+          "id": "trk_my6bc8br_8z2e"
+        }
+      },
+      {
+        "path": "assets/audio/sfx_checkAlert_noti.ogg",
+        "name": "noti.ogg",
+        "mimeType": "audio/ogg",
+        "kind": "sfx",
+        "meta": {
+          "slot": "checkAlert"
+        }
+      },
+      {
+        "path": "assets/audio/sfx_drawAudio_draw.ogg",
+        "name": "draw.ogg",
+        "mimeType": "audio/ogg",
+        "kind": "sfx",
+        "meta": {
+          "slot": "drawAudio"
+        }
+      },
+      {
+        "path": "assets/audio/sfx_loseAudio_lose.ogg",
+        "name": "lose.ogg",
+        "mimeType": "audio/ogg",
+        "kind": "sfx",
+        "meta": {
+          "slot": "loseAudio"
+        }
+      },
+      {
+        "path": "assets/audio/sfx_winAudio_win.ogg",
+        "name": "win.ogg",
+        "mimeType": "audio/ogg",
+        "kind": "sfx",
+        "meta": {
+          "slot": "winAudio"
+        }
+      },
+      {
+        "path": "assets/textures/glb_trayLeft_aoMap_generate_a_bump_texture_0a11ad31.jpg",
+        "name": "generate_a_bump_texture_0a11ad31.jpg",
+        "mimeType": "image/jpeg",
+        "kind": "texture",
+        "meta": {
+          "scope": "glb",
+          "presetId": "heritage-konbaung",
+          "slotKey": "trayLeft",
+          "slot": "aoMap",
+          "isColor": false
+        }
+      },
+      {
+        "path": "assets/textures/glb_trayLeft_bumpMap_generate_a_bump_texture_0a11ad31.jpg",
+        "name": "generate_a_bump_texture_0a11ad31.jpg",
+        "mimeType": "image/jpeg",
+        "kind": "texture",
+        "meta": {
+          "scope": "glb",
+          "presetId": "heritage-konbaung",
+          "slotKey": "trayLeft",
+          "slot": "bumpMap",
+          "isColor": false
+        }
+      },
+      {
+        "path": "assets/textures/glb_trayLeft_map_Make_realistic_texture_c9d42551.jpg",
+        "name": "Make_realistic_texture_c9d42551.jpg",
+        "mimeType": "image/jpeg",
+        "kind": "texture",
+        "meta": {
+          "scope": "glb",
+          "presetId": "heritage-konbaung",
+          "slotKey": "trayLeft",
+          "slot": "map",
+          "isColor": true
+        }
+      },
+      {
+        "path": "assets/textures/glb_trayLeft_normalMap_generate_a_normal_texture_98ca004c.jpg",
+        "name": "generate_a_normal_texture_98ca004c.jpg",
+        "mimeType": "image/jpeg",
+        "kind": "texture",
+        "meta": {
+          "scope": "glb",
+          "presetId": "heritage-konbaung",
+          "slotKey": "trayLeft",
+          "slot": "normalMap",
+          "isColor": false
+        }
+      },
+      {
+        "path": "assets/textures/glb_trayLeft_roughnessMap_generate_a_roughtness_texture_de2262ab.jpg",
+        "name": "generate_a_roughtness_texture_de2262ab.jpg",
+        "mimeType": "image/jpeg",
+        "kind": "texture",
+        "meta": {
+          "scope": "glb",
+          "presetId": "heritage-konbaung",
+          "slotKey": "trayLeft",
+          "slot": "roughnessMap",
+          "isColor": false
+        }
+      },
+      {
+        "path": "assets/textures/glb_trayRight_aoMap_generate_a_bump_texture_0a11ad31.jpg",
+        "name": "generate_a_bump_texture_0a11ad31.jpg",
+        "mimeType": "image/jpeg",
+        "kind": "texture",
+        "meta": {
+          "scope": "glb",
+          "presetId": "heritage-konbaung",
+          "slotKey": "trayRight",
+          "slot": "aoMap",
+          "isColor": false
+        }
+      },
+      {
+        "path": "assets/textures/glb_trayRight_bumpMap_generate_a_bump_texture_0a11ad31.jpg",
+        "name": "generate_a_bump_texture_0a11ad31.jpg",
+        "mimeType": "image/jpeg",
+        "kind": "texture",
+        "meta": {
+          "scope": "glb",
+          "presetId": "heritage-konbaung",
+          "slotKey": "trayRight",
+          "slot": "bumpMap",
+          "isColor": false
+        }
+      },
+      {
+        "path": "assets/textures/glb_trayRight_map_Make_realistic_texture_c9d42551.jpg",
+        "name": "Make_realistic_texture_c9d42551.jpg",
+        "mimeType": "image/jpeg",
+        "kind": "texture",
+        "meta": {
+          "scope": "glb",
+          "presetId": "heritage-konbaung",
+          "slotKey": "trayRight",
+          "slot": "map",
+          "isColor": true
+        }
+      },
+      {
+        "path": "assets/textures/glb_trayRight_normalMap_generate_a_normal_texture_98ca004c.jpg",
+        "name": "generate_a_normal_texture_98ca004c.jpg",
+        "mimeType": "image/jpeg",
+        "kind": "texture",
+        "meta": {
+          "scope": "glb",
+          "presetId": "heritage-konbaung",
+          "slotKey": "trayRight",
+          "slot": "normalMap",
+          "isColor": false
+        }
+      },
+      {
+        "path": "assets/textures/glb_trayRight_roughnessMap_generate_a_roughtness_texture_de2262ab.jpg",
+        "name": "generate_a_roughtness_texture_de2262ab.jpg",
+        "mimeType": "image/jpeg",
+        "kind": "texture",
+        "meta": {
+          "scope": "glb",
+          "presetId": "heritage-konbaung",
+          "slotKey": "trayRight",
+          "slot": "roughnessMap",
+          "isColor": false
+        }
+      },
+      {
+        "path": "assets/textures/master_blackPiece_map_Clay007_1K-JPG_Color.jpg",
+        "name": "Clay007_1K-JPG_Color.jpg",
+        "mimeType": "image/jpeg",
+        "kind": "texture",
+        "meta": {
+          "scope": "master",
+          "target": "blackPiece",
+          "slot": "map",
+          "isColor": true
+        }
+      },
+      {
+        "path": "assets/textures/master_floorSurface_map_generate_a_roughtness_texture_4b4803df.jpg",
+        "name": "generate_a_roughtness_texture_4b4803df.jpg",
+        "mimeType": "image/jpeg",
+        "kind": "texture",
+        "meta": {
+          "scope": "master",
+          "target": "floorSurface",
+          "slot": "map",
+          "isColor": true
+        }
+      },
+      {
+        "path": "assets/textures/master_floorSurface_normalMap_generate_a_normal_texture_60972f9d.jpg",
+        "name": "generate_a_normal_texture_60972f9d.jpg",
+        "mimeType": "image/jpeg",
+        "kind": "texture",
+        "meta": {
+          "scope": "master",
+          "target": "floorSurface",
+          "slot": "normalMap",
+          "isColor": false
+        }
+      },
+      {
+        "path": "assets/textures/master_floorSurface_roughnessMap_generate_a_roughtness_texture_4b4803df.jpg",
+        "name": "generate_a_roughtness_texture_4b4803df.jpg",
+        "mimeType": "image/jpeg",
+        "kind": "texture",
+        "meta": {
+          "scope": "master",
+          "target": "floorSurface",
+          "slot": "roughnessMap",
+          "isColor": false
+        }
+      },
+      {
+        "path": "assets/textures/master_sideBoards_map_Top_view_of_wooden_tray_0f87c559.jpg",
+        "name": "Top_view_of_wooden_tray_0f87c559.jpg",
+        "mimeType": "image/jpeg",
+        "kind": "texture",
+        "meta": {
+          "scope": "master",
+          "target": "sideBoards",
+          "slot": "map",
+          "isColor": true
+        }
+      },
+      {
+        "path": "assets/ui/ui-cursor_cursor.png",
+        "name": "cursor.png",
+        "mimeType": "image/png",
+        "kind": "ui-cursor",
+        "meta": {}
+      }
+    ]
+  }
+}

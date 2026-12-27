@@ -663,18 +663,22 @@ export class PlaytestHUD {
     const badge = this.el.querySelector('#hud-turn-badge');
     const checkToast = this.el.querySelector('#hud-check-toast');
     const checkToastText = this.el.querySelector('#hud-check-toast-text');
-    const turnPlayerLabel = state.turn === 'red' ? 'PLAYER 1' : 'PLAYER 2';
-    const winnerPlayerLabel = state.winner === 'red' ? 'PLAYER 1' : 'PLAYER 2';
+    const isPve = matchInfo.matchType === 'pve' || matchInfo.matchType === 'training';
+    const isOnline = matchInfo.matchType === 'pvp-online';
+    const turnPlayerLabel = state.turn === 'red'
+      ? (isOnline ? (localSetupSide === 'red' ? 'YOUR TURN' : (redLabel || 'PLAYER 1').toUpperCase()) : 'PLAYER 1')
+      : (isPve ? 'AI' : (isOnline ? (localSetupSide === 'black' ? 'YOUR TURN' : (blackLabel || 'PLAYER 2').toUpperCase()) : 'PLAYER 2'));
+    const winnerPlayerLabel = state.winner === 'red' ? 'PLAYER 1' : (isPve ? 'AI' : 'PLAYER 2');
     if (state.phase === 'setup') {
       badge.textContent = waitingForOpponentSetup ? 'WAITING FOR OPPONENT SETUP...' : 'FREE FORMATION SETUP';
       badge.className = 'hud-status-badge setup';
       checkToast?.classList.add('hidden');
     } else if (state.status === 'check') {
-      badge.textContent = `${turnPlayerLabel} IN CHECK!`;
+      badge.textContent = `${state.turn === 'red' ? 'PLAYER 1' : (isPve ? 'AI' : 'PLAYER 2')} IN CHECK!`;
       badge.className = 'hud-status-badge check';
       if (checkToast && checkToastText && this.layout.showCheckToast !== false) {
         const kingSideMm = state.turn === 'red' ? 'ပထမကစားသမား မင်းကြီး' : 'ဒုတိယကစားသမား မင်းကြီး';
-        checkToastText.textContent = `CHECK! • ${turnPlayerLabel} KING IN CHECK (${kingSideMm} ချိန်ထားသည်)`;
+        checkToastText.textContent = `CHECK! • ${state.turn === 'red' ? 'PLAYER 1' : 'PLAYER 2'} KING IN CHECK (${kingSideMm} ချိန်ထားသည်)`;
         checkToast.classList.remove('hidden');
       }
     } else if (state.status === 'checkmate') {
@@ -690,7 +694,12 @@ export class PlaytestHUD {
       badge.className = 'hud-status-badge';
       checkToast?.classList.add('hidden');
     } else {
-      badge.textContent = `${turnPlayerLabel} TO MOVE`;
+      const isOpening = (state.moveHistory?.length || 0) === 0;
+      if (isOnline && turnPlayerLabel === 'YOUR TURN') {
+        badge.textContent = isOpening ? 'FIRST MOVE • YOUR TURN' : 'YOUR TURN';
+      } else {
+        badge.textContent = isOpening ? `FIRST MOVE • ${turnPlayerLabel}` : `${turnPlayerLabel} TO MOVE`;
+      }
       badge.className = `hud-status-badge ${state.turn}`;
       checkToast?.classList.add('hidden');
     }

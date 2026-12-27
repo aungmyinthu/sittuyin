@@ -543,11 +543,13 @@ export function getAllLegalMoves(state, side = state.turn) {
 }
 
 export function formatBurmeseNotation(move, resultingCheck = false, checkmate = false) {
-  const spec = METRIC.PIECES[move.piece.type];
+  const pieceType = move.piece?.type || move.pieceType || 'P';
+  const spec = METRIC.PIECES[pieceType] || METRIC.PIECES.P;
   const fromStr = sqName(move.from.col, move.from.row);
   const toStr = sqName(move.to.col, move.to.row);
-  const cap = move.capture ? ' × ' : ' → ';
-  const capName = move.capture ? ` (${METRIC.PIECES[move.capture.type].nameMm})` : '';
+  const capType = move.capture?.type || move.capturedType || null;
+  const cap = capType ? ' × ' : ' → ';
+  const capName = capType && METRIC.PIECES[capType] ? ` (${METRIC.PIECES[capType].nameMm})` : '';
   const promo = move.isPromotion ? ' (=စစ်ကဲ)' : '';
   const suffix = checkmate ? ' #' : resultingCheck ? ' +' : '';
   return `${spec.nameMm} ${fromStr}${cap}${toStr}${capName}${promo}${suffix}`;
@@ -633,6 +635,11 @@ export function applyMove(state, move) {
     state.status = 'active';
   }
 
+  const fullMove = {
+    ...move,
+    piece: move.piece || { type: moving.type, side: moving.side },
+    capture: move.capture || (captured ? { type: captured.type, side: captured.side } : null)
+  };
   const record = {
     moveNumber: state.moveHistory.length + 1,
     side: moving.side,
@@ -641,7 +648,7 @@ export function applyMove(state, move) {
     pieceType: moving.type,
     capturedType: captured ? captured.type : null,
     isPromotion: Boolean(move.isPromotion),
-    notation: formatBurmeseNotation(move, oppInCheck, isMate)
+    notation: formatBurmeseNotation(fullMove, oppInCheck, isMate)
   };
   state.moveHistory.push(record);
   return { record, captured, placedPiece, oppInCheck, isMate };

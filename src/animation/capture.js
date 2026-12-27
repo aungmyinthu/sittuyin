@@ -104,6 +104,16 @@ export class CaptureAnimationController {
     return this.activeAnims.length > 0;
   }
 
+  flushAll() {
+    if (!this.activeAnims.length) return;
+    const list = this.activeAnims.slice();
+    this.activeAnims = [];
+    for (const anim of list) {
+      try { anim.finish(); } catch {}
+    }
+    this.engine.requestRender();
+  }
+
   animateMove({ attackerEntry, victimEntry = null, toCol, toRow, traySlotIndex = 0, onComplete }) {
     if (!attackerEntry) {
       onComplete?.();

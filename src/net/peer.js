@@ -15,6 +15,8 @@ export class PeerMultiplayer {
     // Hidden simultaneous Free Setup commit/reveal buffers
     this.localSetupCommitted = null;
     this.remoteSetupCommitted = null;
+    this.matchFirstTurn = null;
+    this._keepAliveTimer = null;
   }
 
   generateRoomCode() {
@@ -39,6 +41,7 @@ export class PeerMultiplayer {
     this.localSide = 'red';
     this.localSetupCommitted = null;
     this.remoteSetupCommitted = null;
+    this.matchFirstTurn = null;
 
     this.callbacks.onStatus?.(`Creating room ${this.roomId}...`);
     this.peer = new window.Peer(this.getPeerId(this.roomId));
@@ -75,6 +78,7 @@ export class PeerMultiplayer {
     this.localSide = 'black';
     this.localSetupCommitted = null;
     this.remoteSetupCommitted = null;
+    this.matchFirstTurn = null;
 
     this.callbacks.onStatus?.(`Connecting to room ${this.roomId}...`);
     this.peer = new window.Peer();
@@ -93,6 +97,12 @@ export class PeerMultiplayer {
   bindConnection(conn) {
     conn.on('open', () => {
       this.connected = true;
+      clearInterval(this._keepAliveTimer);
+      this._keepAliveTimer = setInterval(() => {
+        if (this.conn && this.connected) {
+          try { this.conn.send({ type: 'ping', t: Date.now() }); } catch {}
+        }
+      }, 20000);
       if (this.localNickname) {
         this.conn.send({ type: 'hello', nickname: this.localNickname });
       }
@@ -106,11 +116,18 @@ export class PeerMultiplayer {
 
     conn.on('data', (msg) => {
       if (!msg || typeof msg !== 'object') return;
-      if (msg.type === 'hello') {
+      if (msg.type === 'ping') {
+        try { this.conn?.send({ type: 'pong', t: msg.t }); } catch {}
+      } else if (msg.type === 'pong') {
+        return;
+      } else if (msg.type === 'hello') {
         this.remoteNickname = String(msg.nickname || '').trim().slice(0, 24);
         this.callbacks.onRemoteNickname?.(this.remoteNickname);
       } else if (msg.type === 'setup-commit') {
         this.remoteSetupCommitted = msg.pieces;
+        if (!this.isHost && (msg.firstTurn === 'red' || msg.firstTurn === 'black')) {
+          this.matchFirstTurn = msg.firstTurn;
+        }
         this.callbacks.onOpponentSetupReady?.();
         this.checkSimultaneousReveal();
       } else if (msg.type === 'move') {
@@ -120,11 +137,14 @@ export class PeerMultiplayer {
       } else if (msg.type === 'restart') {
         this.localSetupCommitted = null;
         this.remoteSetupCommitted = null;
+        this.matchFirstTurn = null;
         this.callbacks.onRemoteRestart?.();
       }
     });
 
     conn.on('close', () => {
+      clearInterval(this._keepAliveTimer);
+      this._keepAliveTimer = null;
       this.connected = false;
       this.callbacks.onDisconnected?.();
     });
@@ -132,8 +152,13 @@ export class PeerMultiplayer {
 
   commitHiddenSetup(piecesList) {
     this.localSetupCommitted = piecesList;
+    if (this.isHost) {
+      this.matchFirstTurn = Math.random() < 0.5 ? 'red' : 'black';
+    }
     if (this.conn && this.connected) {
-      this.conn.send({ type: 'setup-commit', pieces: piecesList });
+      const payload = { type: 'setup-commit', pieces: piecesList };
+      if (this.isHost) payload.firstTurn = this.matchFirstTurn;
+      this.conn.send(payload);
     }
     this.checkSimultaneousReveal();
   }
@@ -142,7 +167,8 @@ export class PeerMultiplayer {
     if (this.localSetupCommitted && this.remoteSetupCommitted) {
       const redPieces = this.localSide === 'red' ? this.localSetupCommitted : this.remoteSetupCommitted;
       const blackPieces = this.localSide === 'black' ? this.localSetupCommitted : this.remoteSetupCommitted;
-      this.callbacks.onBothSetupsRevealed?.({ redPieces, blackPieces });
+      const firstTurn = this.matchFirstTurn === 'black' ? 'black' : 'red';
+      this.callbacks.onBothSetupsRevealed?.({ redPieces, blackPieces, firstTurn });
     }
   }
 
@@ -168,12 +194,15 @@ export class PeerMultiplayer {
   sendRestart() {
     this.localSetupCommitted = null;
     this.remoteSetupCommitted = null;
+    this.matchFirstTurn = null;
     if (this.conn && this.connected) {
       this.conn.send({ type: 'restart' });
     }
   }
 
   disconnect() {
+    clearInterval(this._keepAliveTimer);
+    this._keepAliveTimer = null;
     this.connected = false;
     try { this.conn?.close(); } catch {}
     try { this.peer?.destroy(); } catch {}

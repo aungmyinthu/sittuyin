@@ -214,11 +214,12 @@ class SittuyinStudioApp {
       onOpponentSetupReady: () => {
         this.hud.syncState(this.gameState, this.getHudMatchInfo());
       },
-      onBothSetupsRevealed: ({ redPieces, blackPieces }) => {
+      onBothSetupsRevealed: ({ redPieces, blackPieces, firstTurn }) => {
         applyFormationToState(this.gameState, 'red', redPieces);
         applyFormationToState(this.gameState, 'black', blackPieces);
         this.gameState.phase = 'playing';
-        this.gameState.turn = 'red';
+        this.gameState.turn = firstTurn === 'black' ? 'black' : 'red';
+        this.match.firstTurn = this.gameState.turn;
         this.match.waitingForOpponentSetup = false;
         this.pieceManager.syncFromGameState(this.gameState);
         this.board.clearOverlays();
@@ -1600,6 +1601,7 @@ class SittuyinStudioApp {
       title: mode === 'pve' ? `SITTUYIN • PvE (${difficulty.toUpperCase()})` : 'SITTUYIN • LOCAL 2P',
       redLabel: p1Name,
       blackLabel: mode === 'pve' ? `AI (${difficulty})` : 'Player 2',
+      firstTurn: Math.random() < 0.5 ? 'red' : 'black',
       waitingForOpponentSetup: false,
       resultRecorded: false,
       startOpts: { mode, difficulty, freeSetup, formation }
@@ -1613,12 +1615,29 @@ class SittuyinStudioApp {
     if (freeSetup) {
       applyFormationToState(this.gameState, 'black', 'min-gyi-pone');
       this.selectedReserveType = 'K';
+    } else {
+      this.gameState.turn = this.match.firstTurn;
     }
 
     this.resetSessionCommon();
     this.switchAppMode('playtest');
     this.engine.transitionToPreset(this.config.cameraSettings?.defaultMatchPreset || 'playerRed');
-    if (freeSetup) this.refreshSetupHighlights();
+    if (freeSetup) {
+      this.refreshSetupHighlights();
+    } else if (mode === 'pve' && this.gameState.turn === 'black') {
+      // AI won the random first-move coin flip — let camera settle slightly before opening move
+      setTimeout(() => {
+        if (
+          this.appMode === 'playtest' &&
+          this.match.type === 'pve' &&
+          this.gameState.phase === 'playing' &&
+          this.gameState.turn === 'black' &&
+          this.gameState.moveHistory.length === 0
+        ) {
+          this.requestAIMove();
+        }
+      }, 650);
+    }
   }
 
   startOnlinePvPMatch(roomId, localSide) {
@@ -1854,11 +1873,24 @@ class SittuyinStudioApp {
       this.hud.syncState(this.gameState, this.getHudMatchInfo());
     } else {
       this.gameState.phase = 'playing';
-      this.gameState.turn = 'red';
+      this.gameState.turn = this.match.firstTurn || 'red';
       this.board.clearOverlays();
       this.hud.syncState(this.gameState, this.getHudMatchInfo());
       audio.playFanfare();
       this.engine.requestRender();
+      if (this.match.type === 'pve' && this.gameState.turn === 'black') {
+        setTimeout(() => {
+          if (
+            this.appMode === 'playtest' &&
+            this.match.type === 'pve' &&
+            this.gameState.phase === 'playing' &&
+            this.gameState.turn === 'black' &&
+            this.gameState.moveHistory.length === 0
+          ) {
+            this.requestAIMove();
+          }
+        }, 550);
+      }
     }
   }
 
@@ -1975,6 +2007,10 @@ class SittuyinStudioApp {
   }
 
   executeMove(move, { fromRemote = false } = {}) {
+    // Finish any in-flight animation cleanly before applying a newly arrived move so pieces never desync
+    if (this.captureAnim.isAnimating()) {
+      this.captureAnim.flushAll();
+    }
     if (this.match.type !== 'pvp-online') {
       this.undoStates.push(cloneState(this.gameState));
       if (this.undoStates.length > 80) this.undoStates.shift();
@@ -1993,8 +2029,10 @@ class SittuyinStudioApp {
       this.peer.sendMove({
         from: move.from,
         to: move.to,
-        isPromotion: move.isPromotion,
-        inPlacePromotion: move.inPlacePromotion
+        piece: attackerData ? { type: attackerData.type, side: attackerData.side } : null,
+        capture: victimData ? { type: victimData.type, side: victimData.side } : null,
+        isPromotion: Boolean(move.isPromotion),
+        inPlacePromotion: Boolean(move.inPlacePromotion)
       });
     }
 
@@ -2002,8 +2040,7 @@ class SittuyinStudioApp {
     this.legalMoves = [];
     this.turnIdleSec = 0;
     this.pveHintVisible = false;
-    this.playerNickname = '';
-    try { this.playerNickname = (localStorage.getItem('sittuyin_player_nickname') || '').trim().slice(0, 24); } catch {}
+    this.hud.syncState(this.gameState, this.getHudMatchInfo());
     this.renderPlaytestOverlays();
 
     this.captureAnim.animateMove({
@@ -2016,6 +2053,7 @@ class SittuyinStudioApp {
         this.pieceManager.syncFromGameState(this.gameState);
         this.hud.syncState(this.gameState, this.getHudMatchInfo());
         this.renderPlaytestOverlays();
+        this.engine.requestRender();
 
         if (outcome.isMate) {
           this.recordCompletedMatch();
@@ -2117,6 +2155,13 @@ class SittuyinStudioApp {
     this.pieceManager.syncFromGameState(this.gameState);
     this.hud.syncState(this.gameState, this.getHudMatchInfo());
     this.renderPlaytestOverlays();
+    if (
+      (this.match.type === 'pve' || this.match.type === 'training') &&
+      this.gameState.turn === 'black' &&
+      (this.gameState.status === 'active' || this.gameState.status === 'check')
+    ) {
+      this.requestAIMove();
+    }
   }
 
   recordCompletedMatch() {

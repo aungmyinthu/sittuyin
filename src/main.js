@@ -11,6 +11,7 @@ import {
   syncActivePresetTransform
 } from './core/config.js';
 import { persistence } from './core/persistence.js';
+import { syncAssetCacheVersion, fetchCachedAssetBuffer } from './core/assetCache.js';
 import { SittuyinEngine } from './core/engine.js';
 import { audio } from './core/audio.js';
 import { BackgroundMusicPlayer } from './core/musicPlayer.js';
@@ -113,6 +114,10 @@ class SittuyinStudioApp {
     this.appMode = IS_PRODUCTION ? 'menu' : initialMode;
     this.returnModeOnExit = IS_PRODUCTION ? 'menu' : 'editor';
     this._loadingCoverEl = null;
+    this._prodAssetVersion = config.exportedAt || 'v1';
+    this._loadedProdPresets = new Set();
+    this._deferredProdPresets = new Map();
+    this._presetLoadPromises = new Map();
     this.turnIdleSec = 0;
     this.pveHintVisible = false;
     this.playerNickname = '';
@@ -1185,6 +1190,14 @@ class SittuyinStudioApp {
     return { glbCount, texCount, hdriRestored, musicCount };
   }
 
+  async fetchProductionEntryBuffer(entry) {
+    const inlineFiles = window.__SITTUYIN_INLINE_FILES__ || null;
+    if (inlineFiles && inlineFiles[entry.path]?.b64) {
+      return { buffer: base64ToUint8Array(inlineFiles[entry.path].b64).buffer, fromCache: true };
+    }
+    return fetchCachedAssetBuffer(entry.path, this._prodAssetVersion);
+  }
+
   async loadProductionAssets() {
     const prod = this.config.productionAssets;
     if (!prod || !Array.isArray(prod.files) || prod.files.length === 0) {
@@ -1193,20 +1206,36 @@ class SittuyinStudioApp {
     }
     this._restoring = true;
     try {
-      const inlineFiles = window.__SITTUYIN_INLINE_FILES__ || null;
+      this._prodAssetVersion = this.config.exportedAt || 'v1';
+      await syncAssetCacheVersion(this._prodAssetVersion);
+
+      const activePresetId = this.config.modelPreset || 'heritage-konbaung';
+      const immediateEntries = [];
+      this._deferredProdPresets = new Map();
+
+      // Active-preset-first: load active 3D set + ALL UI/HDRI/Audio now, defer inactive 3D sets until selected!
+      for (const entry of prod.files) {
+        const entryPresetId = entry.meta?.presetId;
+        const isPresetScoped = (
+          entry.kind === 'glb' ||
+          entry.kind === 'preset-image' ||
+          (entry.kind === 'texture' && entry.meta?.scope === 'glb')
+        );
+        if (isPresetScoped && entryPresetId && entryPresetId !== activePresetId) {
+          if (!this._deferredProdPresets.has(entryPresetId)) this._deferredProdPresets.set(entryPresetId, []);
+          this._deferredProdPresets.get(entryPresetId).push(entry);
+        } else {
+          immediateEntries.push(entry);
+        }
+      }
+
       let downloaded = 0;
-      const totalFiles = prod.files.length;
+      const totalFiles = immediateEntries.length;
       setLoadingOverlayProgress(this._loadingCoverEl, 8);
 
-      const results = await Promise.all(prod.files.map(async (entry) => {
+      const results = await Promise.all(immediateEntries.map(async (entry) => {
         try {
-          let buffer = null;
-          if (inlineFiles && inlineFiles[entry.path]?.b64) {
-            buffer = base64ToUint8Array(inlineFiles[entry.path].b64).buffer;
-          } else {
-            const resp = await fetch(`./${entry.path}`);
-            if (resp.ok) buffer = await resp.arrayBuffer();
-          }
+          const { buffer } = await this.fetchProductionEntryBuffer(entry);
           downloaded++;
           setLoadingOverlayProgress(this._loadingCoverEl, 8 + Math.round((downloaded / Math.max(1, totalFiles)) * 42));
           if (!buffer) return null;
@@ -1230,10 +1259,104 @@ class SittuyinStudioApp {
         perGlbUiEdits: prod.perGlbUiEdits || {},
         baseProgress: 50
       });
+      this._loadedProdPresets.add(activePresetId);
     } finally {
       this._restoring = false;
       this.revealSceneAfterLoad();
     }
+  }
+
+  async ensureProductionPresetLoaded(presetId) {
+    if (!IS_PRODUCTION || this._loadedProdPresets.has(presetId)) return true;
+    const entries = this._deferredProdPresets.get(presetId);
+    if (!entries || entries.length === 0) {
+      this._loadedProdPresets.add(presetId);
+      return true;
+    }
+    if (this._presetLoadPromises.has(presetId)) {
+      return this._presetLoadPromises.get(presetId);
+    }
+
+    const promise = (async () => {
+      this.showSceneLoadingCover();
+      setLoadingOverlayProgress(this._loadingCoverEl, 10);
+      try {
+        let fetched = 0;
+        const fetchedEntries = await Promise.all(entries.map(async (entry) => {
+          try {
+            const { buffer } = await this.fetchProductionEntryBuffer(entry);
+            fetched++;
+            setLoadingOverlayProgress(this._loadingCoverEl, 10 + Math.round((fetched / Math.max(1, entries.length)) * 45));
+            if (!buffer) return null;
+            return { ...entry, buffer };
+          } catch (err) {
+            fetched++;
+            console.warn('Deferred preset asset failed:', entry.path, err);
+            return null;
+          }
+        }));
+
+        const valid = fetchedEntries.filter(Boolean);
+        const glbItems = valid.filter((a) => a.kind === 'glb' && a.meta?.slotKey);
+        let parsedCount = 0;
+        const parsedGlbs = await Promise.all(glbItems.map(async (item) => {
+          try {
+            const file = new File([item.buffer], item.name, { type: item.mimeType || 'model/gltf-binary' });
+            const { scene, name } = await this.loaders.loadGLBFile(file, item.meta.slotKey);
+            parsedCount++;
+            setLoadingOverlayProgress(this._loadingCoverEl, 55 + Math.round((parsedCount / Math.max(1, glbItems.length)) * 35));
+            return { presetId: item.meta.presetId, slotKey: item.meta.slotKey, scene, name };
+          } catch (err) {
+            parsedCount++;
+            console.warn('Deferred GLB parse failed:', item.name, err);
+            return null;
+          }
+        }));
+        for (const g of parsedGlbs) {
+          if (g) this.pieceManager.setGlbInPreset(g.presetId, g.slotKey, g.scene, g.name, this.board);
+        }
+
+        const imgItems = valid.filter((a) => a.kind === 'preset-image' && a.meta?.slotKey);
+        await Promise.all(imgItems.map(async (item) => {
+          try {
+            const file = new File([item.buffer], item.name, { type: item.mimeType || 'image/png' });
+            const { texture, name } = await this.loaders.loadTextureFile(file, true, `preset_${presetId}_${item.meta.slotKey}`);
+            this.pieceManager.setImageInPreset(presetId, item.meta.slotKey, texture, name, this.board);
+          } catch {}
+        }));
+
+        const texItems = valid.filter((a) => a.kind === 'texture' && a.meta?.scope === 'glb');
+        await Promise.all(texItems.map(async (item) => {
+          try {
+            const file = new File([item.buffer], item.name, { type: item.mimeType || 'image/png' });
+            const { slotKey, slot, isColor } = item.meta || {};
+            const { texture, name } = await this.loaders.loadTextureFile(file, Boolean(isColor), `glb_${slotKey}_${slot}`);
+            const preset = this.pieceManager.modelPresets.get(presetId);
+            const rec = preset?.glbRecords?.[slotKey];
+            if (rec) setGlbTextureSlot(rec, slot, texture, name);
+          } catch {}
+        }));
+
+        const perGlbUiEdits = this.config.productionAssets?.perGlbUiEdits || {};
+        for (const [compoundKey, savedUi] of Object.entries(perGlbUiEdits)) {
+          const [pid, slotKey] = compoundKey.split('::');
+          if (pid !== presetId) continue;
+          const preset = this.pieceManager.modelPresets.get(presetId);
+          const rec = preset?.glbRecords?.[slotKey];
+          if (rec) applySavedGlbUiState(rec, savedUi);
+        }
+
+        setLoadingOverlayProgress(this._loadingCoverEl, 100);
+        this._loadedProdPresets.add(presetId);
+        return true;
+      } finally {
+        this._presetLoadPromises.delete(presetId);
+        this.revealSceneAfterLoad();
+      }
+    })();
+
+    this._presetLoadPromises.set(presetId, promise);
+    return promise;
   }
 
   async restoreSavedAssets(savedSnapshot) {
@@ -1273,6 +1396,19 @@ class SittuyinStudioApp {
 
   // Whole-Preset 3D Model Set switch (loads THAT preset's own Master Layers, Grid Calibration & Transforms!)
   selectModelPreset(presetId) {
+    if (!this.pieceManager.modelPresets.has(presetId)) return;
+    if (IS_PRODUCTION && this._deferredProdPresets?.has(presetId) && !this._loadedProdPresets.has(presetId)) {
+      this.config.modelPreset = presetId;
+      this.ensureProductionPresetLoaded(presetId).then(() => {
+        this._activateModelPresetNow(presetId);
+        if (this.menuUI?.activeModal === 'theme') this.menuUI.openModal('theme');
+      });
+      return;
+    }
+    this._activateModelPresetNow(presetId);
+  }
+
+  _activateModelPresetNow(presetId) {
     if (!this.pieceManager.modelPresets.has(presetId)) return;
     const ml = syncActivePresetMasterLayers(this.config, presetId);
     const cal = syncActivePresetGridCalibration(this.config, presetId);

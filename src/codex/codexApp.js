@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { METRIC, PLAYER_SHADER_PRESETS, createDefaultConfig } from '../core/config.js';
 import { persistence } from '../core/persistence.js';
+import { syncAssetCacheVersion, fetchCachedAssetBuffer } from '../core/assetCache.js';
 import { applyCustomCursor, buildScaledCursorDataUrl, loadGoogleFont } from '../core/uiAppearance.js';
 import { PieceManager, parsePieceSlotKey } from '../assets/pieces.js';
 import { AssetLoaderRegistry } from '../assets/loaders.js';
@@ -165,9 +166,11 @@ class Codex3DViewer {
             }
             if (cfg.presetSplitSides) this.pieceManager.applyPresetSplitSides(cfg.presetSplitSides);
 
+            const prodVersion = cfg.exportedAt || 'v1';
+            await syncAssetCacheVersion(prodVersion);
             const activePid = this.config.modelPreset || 'heritage-konbaung';
             const files = prod?.files || [];
-            // Fetch only UI media & cursor needed by Codex in parallel
+            // Fetch only UI media & cursor needed by Codex in parallel (reads from shared CacheStorage!)
             const neededMediaIds = new Set([
               this.config.codexUI?.canvasBgImageId,
               this.config.codexUI?.sidebarBgImageId,
@@ -178,15 +181,13 @@ class Codex3DViewer {
             let cursorDataUrl = null;
             await Promise.all(files.map(async (item) => {
               if (item.kind === 'ui-media' && item.meta?.id && neededMediaIds.has(item.meta.id)) {
-                const r = await fetch(`./${item.path}`);
-                if (!r.ok) return;
-                const buf = await r.arrayBuffer();
+                const { buffer: buf } = await fetchCachedAssetBuffer(item.path, prodVersion);
+                if (!buf) return;
                 const file = new File([buf], item.name, { type: item.mimeType || 'image/png' });
                 codexMediaUrls.set(item.meta.id, URL.createObjectURL(file));
               } else if (item.kind === 'ui-cursor') {
-                const r = await fetch(`./${item.path}`);
-                if (!r.ok) return;
-                const buf = await r.arrayBuffer();
+                const { buffer: buf } = await fetchCachedAssetBuffer(item.path, prodVersion);
+                if (!buf) return;
                 const file = new File([buf], item.name, { type: item.mimeType || 'image/png' });
                 cursorDataUrl = await buildScaledCursorDataUrl(file, this.config.cursor?.sizePx || 32);
               }
@@ -210,8 +211,8 @@ class Codex3DViewer {
               }));
 
             await loadPieceEntriesParallel(pieceEntries, async (entry) => {
-              const r = await fetch(`./${entry.path}`);
-              return r.ok ? r.arrayBuffer() : null;
+              const { buffer } = await fetchCachedAssetBuffer(entry.path, prodVersion);
+              return buffer || null;
             });
             loadedAnyFromProd = true;
           }

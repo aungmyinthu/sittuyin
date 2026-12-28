@@ -2291,6 +2291,193 @@ body.is-mobile-ui .player-theme-grid {
   gap: 8px;
 }
 
+/* TOUCH-FRIENDLY MULTIPLAYER PIN INPUT & SEPARATE CODE / LINK COPY BOXES */
+.pvp-pin-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.pvp-pin-row {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+}
+.pvp-pin-input {
+  flex: 1;
+  min-height: 46px !important;
+  padding: 10px 14px !important;
+  font-family: var(--font-mono) !important;
+  font-size: 18px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.22em !important;
+  text-transform: uppercase;
+  text-align: center;
+  border-radius: 10px !important;
+  border: 1.5px solid rgba(224, 174, 83, 0.45) !important;
+  background: rgba(14, 14, 18, 0.85) !important;
+  color: #f6e2b3 !important;
+}
+.pvp-pin-input::placeholder {
+  letter-spacing: 0.08em;
+  font-size: 13px;
+  font-weight: 500;
+  opacity: 0.55;
+}
+.pvp-pin-input:focus {
+  outline: none;
+  border-color: #e0ae53 !important;
+  box-shadow: 0 0 0 3px rgba(224, 174, 83, 0.22);
+}
+.pvp-join-btn {
+  min-height: 46px;
+  padding: 0 18px !important;
+  font-size: 13.5px !important;
+  font-weight: 700 !important;
+  border-radius: 10px !important;
+  white-space: nowrap;
+}
+.invite-copy-field {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.invite-field-lbl {
+  font-size: 10.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #a1a1aa;
+}
+.invite-code-box {
+  font-family: var(--font-mono) !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.22em !important;
+  text-align: center;
+  color: #f6d58b !important;
+}
+
+/* TOP-CORNER CONNECTING PILL ON WAITING OPPONENT CARD */
+.hud-conn-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #fde68a;
+  background: rgba(245, 158, 11, 0.16);
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  white-space: nowrap;
+  animation: hudConnPulse 1.5s ease-in-out infinite;
+}
+.hud-conn-pill::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #fbbf24;
+  box-shadow: 0 0 6px #fbbf24;
+}
+@keyframes hudConnPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+
+/* IN-ROOM WAITING INVITE PANEL (CODE ONLY + LINK) */
+.hud-room-invite {
+  margin-top: 4px;
+  padding: 8px 9px;
+  border-radius: 10px;
+  background: rgba(224, 174, 83, 0.08);
+  border: 1px solid rgba(224, 174, 83, 0.34);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.hud-ri-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: #f6d58b;
+}
+.hud-ri-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.hud-ri-lbl {
+  font-size: 10px;
+  font-weight: 600;
+  color: #a1a1aa;
+  min-width: 30px;
+  text-transform: uppercase;
+}
+.hud-ri-input {
+  flex: 1;
+  min-width: 0;
+  padding: 4px 7px;
+  border-radius: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(14, 14, 18, 0.78);
+  color: #e4e4e7;
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+.hud-ri-input.code {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-align: center;
+  color: #fde68a;
+}
+
+/* GIVE UP REQUEST CONFIRMATION MODAL */
+.hud-giveup-box {
+  max-width: 420px;
+}
+.hud-giveup-msg {
+  margin: 0 0 14px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #e4e4e7;
+}
+.hud-giveup-btns {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.hud-giveup-btns .menu-btn {
+  flex: 1;
+  min-width: 140px;
+  justify-content: center;
+}
+
+body.is-mobile-ui .pvp-pin-row {
+  flex-direction: column;
+}
+body.is-mobile-ui .pvp-pin-input {
+  min-height: 44px !important;
+  font-size: 17px !important;
+}
+body.is-mobile-ui .pvp-join-btn {
+  width: 100%;
+  min-height: 42px;
+}
+body.is-mobile-ui .hud-conn-pill {
+  padding: 1px 6px;
+  font-size: 9px;
+}
+body.is-mobile-ui .hud-room-invite {
+  padding: 6px 7px;
+  gap: 4px;
+}
+body.is-mobile-ui .hud-ri-input.code {
+  font-size: 11.5px;
+  letter-spacing: 0.12em;
+}
+
 @media (max-height: 540px) and (orientation: landscape), (max-width: 960px) and (orientation: landscape) {
   .menu-overlay {
     padding: 10px 14px;

@@ -117,24 +117,26 @@ export const GRAPHICS_PRESETS = {
   LOW: {
     id: 'LOW',
     label: 'LOW',
-    maxDpr: 1.0,
-    shadows: false,
+    maxDpr: 1.15,
+    shadows: true,
     shadowMapSize: 512,
-    antialias: false,
-    toneMappingExposure: 1.0,
+    shadowType: 'basic',
+    antialias: true,
+    toneMappingExposure: 1.06,
     useClearcoat: false,
-    useEnvMap: false,
-    textureScale: 0.5
+    useEnvMap: true,
+    textureScale: 0.65
   },
   MID: {
     id: 'MID',
     label: 'MID',
-    maxDpr: 1.5,
+    maxDpr: 1.25,
     shadows: true,
     shadowMapSize: 1024,
+    shadowType: 'pcf',
     antialias: true,
     toneMappingExposure: 1.08,
-    useClearcoat: true,
+    useClearcoat: false,
     useEnvMap: true,
     textureScale: 0.75
   },
@@ -144,6 +146,7 @@ export const GRAPHICS_PRESETS = {
     maxDpr: 2.0,
     shadows: true,
     shadowMapSize: 2048,
+    shadowType: 'pcfsoft',
     antialias: true,
     toneMappingExposure: 1.12,
     useClearcoat: true,
@@ -348,6 +351,22 @@ export const CAMERA_PRESETS = {
     fov: 34,
     pos: [0.22, 0.14, 0.42],
     target: [0, 0.04, 0]
+  },
+  mobileRed: {
+    id: 'mobileRed',
+    label: 'Mobile Default (P1)',
+    ortho: false,
+    fov: 42,
+    pos: [0.0, 0.46, 0.36],
+    target: [0, 0.01, -0.01]
+  },
+  mobileBlack: {
+    id: 'mobileBlack',
+    label: 'Mobile Default (P2)',
+    ortho: false,
+    fov: 42,
+    pos: [0.0, 0.46, -0.36],
+    target: [0, 0.01, 0.01]
   }
 };
 
@@ -762,6 +781,8 @@ export function createDefaultConfig() {
     mediaLibrary: [], // [{ id, name, mimeType }]
     cameraSettings: {
       defaultMatchPreset: 'playerRed',
+      defaultMobileMatchPreset: 'mobileRed',
+      defaultMobileBlackPreset: 'mobileBlack',
       transitionDurationMs: 700,
       transitionEasing: 'easeInOutCubic',
       orbitSpeed: 1.0,

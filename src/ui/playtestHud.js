@@ -46,6 +46,7 @@ export class PlaytestHUD {
           <div class="hud-player-row">
             <span class="side-pip red"></span>
             <strong id="hud-red-name">Player 1</strong>
+            <span class="hud-conn-pill hidden" id="hud-red-conn">Connecting…</span>
             <span class="hud-timer" id="hud-red-timer">10:00</span>
           </div>
           <div class="hud-captured" id="hud-cap-red"></div>
@@ -55,6 +56,7 @@ export class PlaytestHUD {
           <div class="hud-player-row">
             <span class="side-pip black"></span>
             <strong id="hud-black-name">AI (Medium)</strong>
+            <span class="hud-conn-pill hidden" id="hud-black-conn">Connecting…</span>
             <span class="hud-timer" id="hud-black-timer">10:00</span>
           </div>
           <div class="hud-captured" id="hud-cap-black"></div>
@@ -114,6 +116,20 @@ export class PlaytestHUD {
               <span>SFX</span>
               <input type="range" min="0" max="1" step="0.02" id="hud-vol-sfx" value="0.80" />
               <span class="hud-vol-pct" id="hud-vol-sfx-pct">80%</span>
+            </div>
+          </div>
+          <!-- IN-ROOM MULTIPLAYER INVITE PANEL (Shown while waiting for opponent to join) -->
+          <div class="hud-room-invite hidden" id="hud-room-invite">
+            <div class="hud-ri-title" id="hud-ri-title">Waiting for Opponent…</div>
+            <div class="hud-ri-row">
+              <span class="hud-ri-lbl">Code</span>
+              <input type="text" class="hud-ri-input code" id="hud-ri-code" readonly value="" />
+              <button class="hud-chip active" id="hud-ri-copy-code" title="Copy Room Code Only">${icon('copy', 11)} Code</button>
+            </div>
+            <div class="hud-ri-row" id="hud-ri-link-row">
+              <span class="hud-ri-lbl">Link</span>
+              <input type="text" class="hud-ri-input" id="hud-ri-link" readonly value="" />
+              <button class="hud-chip" id="hud-ri-copy-link" title="Copy Full Invite Link">${icon('copy', 11)} Link</button>
             </div>
           </div>
         </div>
@@ -177,6 +193,22 @@ export class PlaytestHUD {
             <button class="icon-btn" id="hud-close-appearance">${icon('x')}</button>
           </div>
           <div class="modal-body" id="hud-appearance-body"></div>
+        </div>
+      </div>
+
+      <!-- GIVE UP REQUEST CONFIRMATION MODAL (Only the other player can accept to win) -->
+      <div class="modal-backdrop hidden" id="hud-giveup-modal">
+        <div class="modal-box hud-giveup-box">
+          <div class="modal-head">
+            <h3 id="hud-giveup-title">${icon('crown', 15)} Give Up Request • အရှုံးပေးရန် တောင်းဆိုမှု</h3>
+          </div>
+          <div class="modal-body">
+            <p class="hud-giveup-msg" id="hud-giveup-msg">Opponent wants to give up and concede victory to you. Accept win?</p>
+            <div class="hud-giveup-btns">
+              <button class="menu-btn primary" id="hud-giveup-accept">${icon('check', 14)} Accept Win • အနိုင်လက်ခံမည်</button>
+              <button class="menu-btn" id="hud-giveup-decline">${icon('x', 14)} Decline • ဆက်ကစားမည်</button>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -461,6 +493,33 @@ export class PlaytestHUD {
       this._onSelectResultPart?.(part);
     });
     this.el.querySelector('#hud-btn-resign').addEventListener('click', () => this.cb.onResign?.());
+    this.el.querySelector('#hud-giveup-accept')?.addEventListener('click', () => {
+      this.hideGiveUpModal();
+      this.cb.onRespondGiveUp?.(true);
+    });
+    this.el.querySelector('#hud-giveup-decline')?.addEventListener('click', () => {
+      this.hideGiveUpModal();
+      this.cb.onRespondGiveUp?.(false);
+    });
+
+    const copyFromInput = (inputId, btnId) => {
+      const inp = this.el.querySelector(inputId);
+      const btn = this.el.querySelector(btnId);
+      if (!inp?.value) return;
+      navigator.clipboard?.writeText(inp.value).catch(() => {
+        inp.select();
+        try { document.execCommand('copy'); } catch {}
+      });
+      if (btn) {
+        const prev = btn.innerHTML;
+        btn.textContent = 'Copied ✓';
+        setTimeout(() => { btn.innerHTML = prev; }, 1500);
+      }
+    };
+    this.el.querySelector('#hud-ri-copy-code')?.addEventListener('click', () => copyFromInput('#hud-ri-code', '#hud-ri-copy-code'));
+    this.el.querySelector('#hud-ri-copy-link')?.addEventListener('click', () => copyFromInput('#hud-ri-link', '#hud-ri-copy-link'));
+    this.el.querySelector('#hud-ri-code')?.addEventListener('click', (e) => e.currentTarget.select());
+    this.el.querySelector('#hud-ri-link')?.addEventListener('click', (e) => e.currentTarget.select());
     this.el.querySelector('#hud-btn-hint').addEventListener('click', () => this.cb.onRequestHint?.());
     this.el.querySelector('#hud-btn-rings').addEventListener('click', () => this.cb.onToggleRings?.());
 
@@ -650,12 +709,89 @@ export class PlaytestHUD {
     btn.classList.toggle('hud-hint-pulse', Boolean(visible && pulse));
   }
 
+  showGiveUpModal({ title, message, acceptLabel = 'Accept Win • အနိုင်လက်ခံမည်', declineLabel = 'Decline • ဆက်ကစားမည်' }) {
+    const modal = this.el.querySelector('#hud-giveup-modal');
+    if (!modal) return;
+    const tEl = this.el.querySelector('#hud-giveup-title');
+    const mEl = this.el.querySelector('#hud-giveup-msg');
+    const aEl = this.el.querySelector('#hud-giveup-accept');
+    const dEl = this.el.querySelector('#hud-giveup-decline');
+    if (tEl && title) tEl.innerHTML = `${icon('crown', 15)} ${title}`;
+    if (mEl && message) mEl.textContent = message;
+    if (aEl) aEl.innerHTML = `${icon('check', 14)} ${acceptLabel}`;
+    if (dEl) dEl.innerHTML = `${icon('x', 14)} ${declineLabel}`;
+    modal.classList.remove('hidden');
+  }
+
+  hideGiveUpModal() {
+    this.el.querySelector('#hud-giveup-modal')?.classList.add('hidden');
+  }
+
+  showNoticeToast(text, durationMs = 3000) {
+    const toast = this.el.querySelector('#hud-check-toast');
+    const txt = this.el.querySelector('#hud-check-toast-text');
+    if (!toast || !txt) return;
+    txt.textContent = text;
+    toast.classList.remove('hidden');
+    clearTimeout(this._noticeTimer);
+    this._noticeTimer = setTimeout(() => {
+      toast.classList.add('hidden');
+    }, durationMs);
+  }
+
   syncState(state, matchInfo) {
-    const { title, redLabel, blackLabel, showHint, localSetupSide, waitingForOpponentSetup } = matchInfo;
+    const {
+      title,
+      redLabel,
+      blackLabel,
+      showHint,
+      localSetupSide,
+      waitingForOpponentSetup,
+      opponentConnected,
+      roomId,
+      inviteUrl,
+      pendingGiveUpBy
+    } = matchInfo;
     this.el.querySelector('#hud-mode-title').textContent = title || 'SITTUYIN • PLAYTEST';
     this.el.querySelector('#hud-red-name').textContent = redLabel || 'Player 1';
     this.el.querySelector('#hud-black-name').textContent = blackLabel || 'Player 2';
     this.el.querySelector('#hud-btn-hint').classList.toggle('hidden', !showHint);
+
+    // Top-corner Connecting pill on the waiting opponent's Player Card in Online Multiplayer
+    const redConn = this.el.querySelector('#hud-red-conn');
+    const blackConn = this.el.querySelector('#hud-black-conn');
+    const waitingRemote = matchInfo.matchType === 'pvp-online' && opponentConnected === false;
+    if (redConn) {
+      const showRedWait = waitingRemote && localSetupSide === 'black';
+      redConn.classList.toggle('hidden', !showRedWait);
+      if (showRedWait) redConn.textContent = 'Connecting…';
+    }
+    if (blackConn) {
+      const showBlkWait = waitingRemote && localSetupSide === 'red';
+      blackConn.classList.toggle('hidden', !showBlkWait);
+      if (showBlkWait) blackConn.textContent = 'Connecting…';
+    }
+
+    // In-room Invite Copy Box (Code Only + Full Link) while waiting for opponent to join
+    const riBox = this.el.querySelector('#hud-room-invite');
+    if (riBox) {
+      const showInvite = waitingRemote && Boolean(roomId);
+      riBox.classList.toggle('hidden', !showInvite);
+      if (showInvite) {
+        const riTitle = this.el.querySelector('#hud-ri-title');
+        const riCode = this.el.querySelector('#hud-ri-code');
+        const riLink = this.el.querySelector('#hud-ri-link');
+        const riLinkRow = this.el.querySelector('#hud-ri-link-row');
+        if (riTitle) {
+          riTitle.textContent = localSetupSide === 'red'
+            ? 'Waiting in Room — Share Code or Link'
+            : `Waiting in Room ${roomId} — Connecting to Host…`;
+        }
+        if (riCode) riCode.value = roomId;
+        if (riLinkRow) riLinkRow.classList.toggle('hidden', !inviteUrl);
+        if (riLink && inviteUrl) riLink.value = inviteUrl;
+      }
+    }
 
     this.el.querySelector('#hud-card-red').classList.toggle('active-turn', state.phase === 'playing' && state.turn === 'red');
     this.el.querySelector('#hud-card-black').classList.toggle('active-turn', state.phase === 'playing' && state.turn === 'black');
@@ -670,7 +806,13 @@ export class PlaytestHUD {
       : (isPve ? 'AI' : (isOnline ? (localSetupSide === 'black' ? 'YOUR TURN' : (blackLabel || 'PLAYER 2').toUpperCase()) : 'PLAYER 2'));
     const winnerPlayerLabel = state.winner === 'red' ? 'PLAYER 1' : (isPve ? 'AI' : 'PLAYER 2');
     if (state.phase === 'setup') {
-      badge.textContent = waitingForOpponentSetup ? 'WAITING FOR OPPONENT SETUP...' : 'FREE FORMATION SETUP';
+      if (waitingRemote) {
+        badge.textContent = localSetupSide === 'red'
+          ? 'WAITING FOR PLAYER 2 • SETUP READY'
+          : 'CONNECTING TO HOST • SETUP READY';
+      } else {
+        badge.textContent = waitingForOpponentSetup ? 'WAITING FOR OPPONENT SETUP...' : 'FREE FORMATION SETUP';
+      }
       badge.className = 'hud-status-badge setup';
       checkToast?.classList.add('hidden');
     } else if (state.status === 'check') {
@@ -774,29 +916,17 @@ export class PlaytestHUD {
     const giveUpRow = this.el.querySelector('#hud-giveup-row');
     const resignBtn = this.el.querySelector('#hud-btn-resign');
 
-    // Only show "Give Up" if the player is in Check or clearly about to lose (heavy material deficit / bare King)
-    let showGiveUp = false;
-    if (state.phase === 'playing' && !isEnded) {
-      const checkSide = localSetupSide || state.turn;
-      const inCheckNow = state.status === 'check' && state.turn === checkSide;
-      const underCountdown = Boolean(state.countdown && state.countdown.defender === checkSide);
-
-      const vals = { K: 0, R: 5, H: 3, E: 3, G: 3, P: 1 };
-      let myMat = 0, oppMat = 0, myCnt = 0, oppCnt = 0;
-      for (let r = 0; r < 8; r++) {
-        for (let c = 0; c < 8; c++) {
-          const p = state.board[r][c];
-          if (!p) continue;
-          if (p.side === checkSide) { myMat += vals[p.type] || 0; myCnt++; }
-          else { oppMat += vals[p.type] || 0; oppCnt++; }
-        }
-      }
-      const aboutToLose = (oppMat - myMat) >= 5 || (myCnt <= 2 && oppCnt >= 4) || underCountdown;
-      showGiveUp = inCheckNow || aboutToLose;
-    }
+    // Show "Give Up" throughout active play — requests the other player to accept victory
+    const showGiveUp = state.phase === 'playing' && !isEnded;
+    const isPendingLocalGiveUp = Boolean(pendingGiveUpBy && (matchInfo.matchType !== 'pvp-online' || pendingGiveUpBy === localSetupSide));
 
     if (giveUpRow) giveUpRow.classList.toggle('hidden', !showGiveUp);
-    if (resignBtn) resignBtn.disabled = !showGiveUp;
+    if (resignBtn) {
+      resignBtn.disabled = !showGiveUp || isPendingLocalGiveUp;
+      resignBtn.textContent = isPendingLocalGiveUp
+        ? 'Waiting for Opponent to Accept…'
+        : 'Give Up • အရှုံးပေးမည်';
+    }
 
     if (isEnded) {
       go.classList.remove('hidden');

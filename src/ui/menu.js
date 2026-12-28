@@ -496,16 +496,29 @@ export class MainMenuUI {
             </div>
             <div class="pvp-divider">ONLINE MULTIPLAYER</div>
             <div class="pvp-section">
-              <h4>Online P2P (PeerJS WebRTC)</h4>
               <button class="menu-btn primary full-width" id="pvp-host-btn">${icon('globe', 16)} Create Invite Room (Player 1)</button>
               <div id="pvp-invite-area" class="invite-box hidden"></div>
             </div>
-            <div class="pvp-divider">OR JOIN EXISTING ROOM</div>
-            <div class="join-row">
-              <input type="text" id="pvp-join-code" class="ed-input" placeholder="Room code (e.g. K7M4P9)" maxlength="8">
-              <button class="ed-btn accent-play" id="pvp-join-btn">Join (Player 2)</button>
+            <div class="pvp-divider">OR JOIN WITH ROOM PIN</div>
+            <div class="pvp-pin-group">
+              <label class="field-lbl" for="pvp-join-code" style="margin-top:0;">Enter 6-Character Room Code (or paste Invite Link)</label>
+              <div class="pvp-pin-row">
+                <input
+                  type="text"
+                  id="pvp-join-code"
+                  class="ed-input pvp-pin-input"
+                  placeholder="E.G. K7M4P9"
+                  maxlength="64"
+                  inputmode="text"
+                  autocapitalize="characters"
+                  autocomplete="off"
+                  autocorrect="off"
+                  spellcheck="false"
+                >
+                <button class="ed-btn accent-play pvp-join-btn" id="pvp-join-btn">Join Room</button>
+              </div>
             </div>
-            <div class="pvp-divider">OR OFFLINE PASS & PLAY</div>
+            <div class="pvp-divider">OR OFFLINE PASS &amp; PLAY</div>
             <button class="menu-btn full-width" id="pvp-local-btn">${icon('play', 15)} Local 2-Player Match (Same Device)</button>
           </div>
         </div>
@@ -684,17 +697,34 @@ export class MainMenuUI {
     const area = this.el.querySelector('#pvp-invite-area');
     if (!area) return;
     area.classList.remove('hidden');
+    const copyHelper = (text, btn) => {
+      navigator.clipboard?.writeText(text).catch(() => {});
+      if (!btn) return;
+      const prev = btn.innerHTML;
+      btn.textContent = 'Copied ✓';
+      setTimeout(() => { btn.innerHTML = prev; }, 1600);
+    };
     area.innerHTML = `
-      <div class="invite-code">Room Code: <strong>${roomId}</strong> (Waiting for opponent...)</div>
-      <div class="join-row">
-        <input type="text" class="ed-input" readonly value="${inviteUrl}" id="pvp-url-val">
-        <button class="ed-btn" id="pvp-copy-btn">${icon('copy', 13)} Copy</button>
+      <div class="invite-code">Room Ready • Waiting for Player 2…</div>
+      <div class="invite-copy-field">
+        <span class="invite-field-lbl">Room Code Only</span>
+        <div class="join-row">
+          <input type="text" class="ed-input invite-code-box" readonly value="${roomId}" id="pvp-code-val">
+          <button class="ed-btn accent-play" id="pvp-copy-code-btn">${icon('copy', 13)} Copy Code</button>
+        </div>
+      </div>
+      <div class="invite-copy-field">
+        <span class="invite-field-lbl">Direct Invite Link</span>
+        <div class="join-row">
+          <input type="text" class="ed-input" readonly value="${inviteUrl}" id="pvp-url-val">
+          <button class="ed-btn" id="pvp-copy-link-btn">${icon('copy', 13)} Copy Link</button>
+        </div>
       </div>
     `;
-    area.querySelector('#pvp-copy-btn')?.addEventListener('click', () => {
-      navigator.clipboard?.writeText(inviteUrl).catch(() => {});
-      area.querySelector('#pvp-copy-btn').textContent = 'Copied!';
-    });
+    area.querySelector('#pvp-copy-code-btn')?.addEventListener('click', (e) => copyHelper(roomId, e.currentTarget));
+    area.querySelector('#pvp-copy-link-btn')?.addEventListener('click', (e) => copyHelper(inviteUrl, e.currentTarget));
+    area.querySelector('#pvp-code-val')?.addEventListener('click', (e) => e.currentTarget.select());
+    area.querySelector('#pvp-url-val')?.addEventListener('click', (e) => e.currentTarget.select());
   }
 
   bindEvents() {
@@ -870,11 +900,39 @@ export class MainMenuUI {
     });
 
     this.el.querySelector('#pvp-host-btn')?.addEventListener('click', () => this.cb.onHostPvP?.());
-    this.el.querySelector('#pvp-join-btn')?.addEventListener('click', () => {
-      const code = this.el.querySelector('#pvp-join-code')?.value.trim();
-      if (!code) return;
+
+    const normalizePin = (raw) => {
+      const txt = String(raw || '').trim();
+      const urlMatch = /[?&]room=([A-Za-z0-9]{4,12})/i.exec(txt);
+      const picked = urlMatch ? urlMatch[1] : txt.replace(/[^A-Za-z0-9]/g, '');
+      return picked.toUpperCase().slice(0, 8);
+    };
+    const joinInput = this.el.querySelector('#pvp-join-code');
+    joinInput?.addEventListener('input', () => {
+      // Allow pasting full invite links seamlessly, or typing room PIN directly in uppercase
+      const v = joinInput.value;
+      if (v.includes('room=')) {
+        joinInput.value = normalizePin(v);
+      } else {
+        const clean = v.replace(/[^A-Za-z0-9]/g, '').toUpperCase().slice(0, 8);
+        if (clean !== v) joinInput.value = clean;
+      }
+    });
+    const submitJoin = () => {
+      const code = normalizePin(joinInput?.value);
+      if (!code || code.length < 4) {
+        joinInput?.focus();
+        return;
+      }
       this.closeModal();
       this.cb.onJoinPvP?.(code);
+    };
+    this.el.querySelector('#pvp-join-btn')?.addEventListener('click', submitJoin);
+    joinInput?.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        submitJoin();
+      }
     });
     this.el.querySelector('#pvp-local-btn')?.addEventListener('click', () => {
       this.closeModal();

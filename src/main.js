@@ -209,12 +209,31 @@ class SittuyinStudioApp {
     this.initAIWorker();
 
     this.peer = new PeerMultiplayer({
-      onRoomCreated: ({ roomId, inviteUrl }) => {
-        this.menuUI.showInviteLink(inviteUrl, roomId);
+      onRoomCreated: ({ roomId, inviteUrl, localSide }) => {
+        // Host enters the 3D game room immediately & waits there with Code + Link copy boxes!
+        this.menuUI.closeModal();
+        this.enterOnlinePvPRoom({ roomId, localSide: localSide || 'red', inviteUrl, connected: false });
+      },
+      onJoiningRoom: ({ roomId, localSide }) => {
+        // Guest enters the 3D game room immediately while connecting (even if waiting for Host!)
+        this.menuUI.closeModal();
+        this.enterOnlinePvPRoom({ roomId, localSide: localSide || 'black', inviteUrl: '', connected: false });
       },
       onConnected: ({ roomId, localSide }) => {
         this.menuUI.closeModal();
-        this.startOnlinePvPMatch(roomId, localSide);
+        if (this.appMode === 'playtest' && this.match?.type === 'pvp-online' && this.match.roomId === roomId) {
+          // Already waiting in the room — upgrade seamlessly to Connected without clearing placed setup pieces!
+          this.match.opponentConnected = true;
+          this.refreshOnlinePlayerLabels();
+          this.hud.syncState(this.gameState, this.getHudMatchInfo());
+          if (window.innerWidth <= 960 || window.innerHeight <= 540) {
+            this.hud.toggleSidebar(true);
+          }
+          this.hud.showNoticeToast('Opponent connected! Ready to play.', 2600);
+          audio.playSelect();
+        } else {
+          this.startOnlinePvPMatch(roomId, localSide);
+        }
       },
       onOpponentSetupReady: () => {
         this.hud.syncState(this.gameState, this.getHudMatchInfo());
@@ -226,6 +245,7 @@ class SittuyinStudioApp {
         this.gameState.turn = firstTurn === 'black' ? 'black' : 'red';
         this.match.firstTurn = this.gameState.turn;
         this.match.waitingForOpponentSetup = false;
+        this.match.opponentConnected = true;
         this.pieceManager.syncFromGameState(this.gameState);
         this.board.clearOverlays();
         this.hud.syncState(this.gameState, this.getHudMatchInfo());
@@ -235,14 +255,30 @@ class SittuyinStudioApp {
       onRemoteMove: (move) => this.executeMove(move, { fromRemote: true }),
       onRemoteNickname: (remoteNick) => {
         if (!remoteNick || this.match?.type !== 'pvp-online') return;
-        if (this.match.localSide === 'red') this.match.blackLabel = `${remoteNick} (P2)`;
-        else this.match.redLabel = `${remoteNick} (P1)`;
+        this.refreshOnlinePlayerLabels();
         this.hud.syncState(this.gameState, this.getHudMatchInfo());
       },
-      onRemoteResign: (side) => this.handleResign({ fromRemote: true, losingSide: side }),
+      onRemoteResignRequest: (fromSide) => this.handleIncomingGiveUpRequest(fromSide),
+      onRemoteResignResponse: ({ accepted, losingSide }) => this.handleGiveUpResponse({ accepted, losingSide }),
+      onRemoteResign: (side) => this.finalizeResign(side),
       onRemoteRestart: () => this.startOnlinePvPMatch(this.peer.roomId, this.peer.localSide),
-      onDisconnected: () => alert('Opponent disconnected from room.'),
-      onError: (msg) => alert(msg)
+      onDisconnected: () => {
+        if (this.match?.type === 'pvp-online') {
+          this.match.opponentConnected = false;
+          this.match.pendingGiveUpBy = null;
+          this.hud.hideGiveUpModal();
+          this.refreshOnlinePlayerLabels();
+          this.hud.syncState(this.gameState, this.getHudMatchInfo());
+          this.hud.showNoticeToast('Opponent disconnected from room.', 4000);
+        }
+      },
+      onError: (msg) => {
+        if (this.appMode === 'playtest' && this.match?.type === 'pvp-online') {
+          this.hud.showNoticeToast(msg, 4000);
+        } else {
+          alert(msg);
+        }
+      }
     });
 
     const appearanceCallbacks = {
@@ -351,12 +387,14 @@ class SittuyinStudioApp {
       },
       onExit: () => {
         audio.stopResultAudio();
+        this.hud.hideGiveUpModal();
         this.peer.disconnect();
         this.switchAppMode(this.returnModeOnExit);
       },
       onUndo: () => this.undoPlaytestMove(),
       onRestart: () => this.restartCurrentMatch(),
       onResign: () => this.handleResign(),
+      onRespondGiveUp: (accepted) => this.respondToGiveUpModal(accepted),
       onOfferDraw: () => this.handleOfferDraw(),
       onRequestHint: () => this.requestAIHint(),
       onToggleRings: () => this.toggleSuggestionRings(),
@@ -1616,7 +1654,9 @@ class SittuyinStudioApp {
       this.hud.setVisible(isPlaytest);
     }
     if (isPlaytest && (window.innerWidth <= 960 || window.innerHeight <= 540)) {
-      this.hud.toggleSidebar(true);
+      // Keep sidebar open while Host is waiting in room so Code & Link copy boxes are visible immediately on mobile
+      const waitingHost = this.match?.type === 'pvp-online' && this.match.opponentConnected === false && this.match.localSide === 'red';
+      this.hud.toggleSidebar(!waitingHost);
     }
     this.controls?.setMode(isEditor ? 'editor' : mode);
 
@@ -1757,7 +1797,7 @@ class SittuyinStudioApp {
 
     this.resetSessionCommon();
     this.switchAppMode('playtest');
-    this.engine.transitionToPreset(this.config.cameraSettings?.defaultMatchPreset || 'playerRed');
+    this.engine.transitionToPreset(this.getMatchCameraPresetId('red'));
     if (freeSetup) {
       this.refreshSetupHighlights();
     } else if (mode === 'pve' && this.gameState.turn === 'black') {
@@ -1776,30 +1816,71 @@ class SittuyinStudioApp {
     }
   }
 
-  startOnlinePvPMatch(roomId, localSide) {
+  getMatchCameraPresetId(side = 'red') {
+    const isMobileView = document.body.classList.contains('is-mobile-ui') ||
+      (window.innerWidth <= 960 && window.innerHeight <= 540);
+    const camCfg = this.config.cameraSettings || {};
+    if (isMobileView) {
+      return side === 'black'
+        ? (camCfg.defaultMobileBlackPreset || 'mobileBlack')
+        : (camCfg.defaultMobileMatchPreset || 'mobileRed');
+    }
+    return side === 'black'
+      ? 'playerBlack'
+      : (camCfg.defaultMatchPreset || 'playerRed');
+  }
+
+  refreshOnlinePlayerLabels() {
+    if (!this.match || this.match.type !== 'pvp-online') return;
+    const localSide = this.match.localSide || 'red';
+    const myNick = this.playerNickname
+      ? `${this.playerNickname} (${localSide === 'red' ? 'P1' : 'P2'})`
+      : (localSide === 'red' ? 'You (Player 1)' : 'You (Player 2)');
+    const oppDefault = localSide === 'red' ? 'Player 2' : 'Player 1';
+    const oppNick = this.match.opponentConnected
+      ? (this.peer?.remoteNickname
+          ? `${this.peer.remoteNickname} (${localSide === 'red' ? 'P2' : 'P1'})`
+          : `Opponent (${oppDefault})`)
+      : `${oppDefault}`;
+    this.match.redLabel = localSide === 'red' ? myNick : oppNick;
+    this.match.blackLabel = localSide === 'black' ? myNick : oppNick;
+  }
+
+  enterOnlinePvPRoom({ roomId, localSide = 'red', inviteUrl = '', connected = false }) {
     this.returnModeOnExit = 'menu';
-    const myNick = this.playerNickname ? `${this.playerNickname} (${localSide === 'red' ? 'P1' : 'P2'})` : (localSide === 'red' ? 'You (Player 1)' : 'You (Player 2)');
-    const oppNick = this.peer?.remoteNickname
-      ? `${this.peer.remoteNickname} (${localSide === 'red' ? 'P2' : 'P1'})`
-      : (localSide === 'red' ? 'Opponent (Player 2)' : 'Opponent (Player 1)');
     this.match = {
       type: 'pvp-online',
       difficulty: 'pvp',
       localSide,
+      roomId,
+      inviteUrl,
+      opponentConnected: Boolean(connected),
+      pendingGiveUpBy: null,
+      incomingGiveUpSide: null,
       showHint: false,
       title: `SITTUYIN • ROOM ${roomId}`,
-      redLabel: localSide === 'red' ? myNick : oppNick,
-      blackLabel: localSide === 'black' ? myNick : oppNick,
+      redLabel: 'Player 1',
+      blackLabel: 'Player 2',
       waitingForOpponentSetup: false,
       resultRecorded: false
     };
+    this.refreshOnlinePlayerLabels();
 
     this.gameState = createInitialGameState({ startInSetup: true });
     this.selectedReserveType = 'K';
     this.resetSessionCommon();
     this.switchAppMode('playtest');
-    this.engine.transitionToPreset(localSide === 'red' ? 'playerRed' : 'playerBlack');
+    this.engine.transitionToPreset(this.getMatchCameraPresetId(localSide));
     this.refreshSetupHighlights();
+  }
+
+  startOnlinePvPMatch(roomId, localSide) {
+    this.enterOnlinePvPRoom({
+      roomId,
+      localSide,
+      inviteUrl: this.match?.inviteUrl || '',
+      connected: true
+    });
   }
 
   startTraining(drill, customRedList = null) {
@@ -1833,7 +1914,7 @@ class SittuyinStudioApp {
 
     this.resetSessionCommon();
     this.switchAppMode('playtest');
-    this.engine.transitionToPreset(this.config.cameraSettings?.defaultMatchPreset || 'playerRed');
+    this.engine.transitionToPreset(this.getMatchCameraPresetId('red'));
     if (this.gameState.phase === 'setup') this.refreshSetupHighlights();
   }
 
@@ -1901,6 +1982,10 @@ class SittuyinStudioApp {
       showHint: this.match.showHint || (this.match.type === 'pve' && this.pveHintVisible),
       localSetupSide: this.match.localSide,
       waitingForOpponentSetup: this.match.waitingForOpponentSetup,
+      opponentConnected: this.match.opponentConnected,
+      roomId: this.match.roomId || null,
+      inviteUrl: this.match.inviteUrl || '',
+      pendingGiveUpBy: this.match.pendingGiveUpBy || null,
       canUndoSetup: (this.setupUndoStates?.length || 0) > 0,
       selectedReserveType: this.selectedReserveType
     };
@@ -2041,16 +2126,104 @@ class SittuyinStudioApp {
     this.engine.requestRender();
   }
 
-  handleResign({ fromRemote = false, losingSide = null } = {}) {
+  // Clicking "Give Up" requests the OTHER player to accept victory — only their acceptance ends the match!
+  handleResign() {
     if (this.gameState.phase !== 'playing') return;
     if (['checkmate', 'stalemate', 'draw-countdown', 'resign', 'draw-agreed'].includes(this.gameState.status)) return;
-    const resignedSide = (losingSide === 'red' || losingSide === 'black')
-      ? losingSide
-      : (this.match.type === 'pvp-local' ? this.gameState.turn : this.match.localSide);
-    const winnerSide = resignedSide === 'red' ? 'black' : 'red';
-    if (this.match.type === 'pvp-online' && !fromRemote) {
-      this.peer.sendResign(resignedSide);
+
+    if (this.match.type === 'pvp-online') {
+      if (!this.peer?.connected) {
+        this.hud.showNoticeToast('Wait until opponent is connected.', 2500);
+        return;
+      }
+      const mySide = this.match.localSide || 'red';
+      if (this.match.pendingGiveUpBy === mySide) return;
+      this.match.pendingGiveUpBy = mySide;
+      this.peer.sendResignRequest(mySide);
+      this.hud.syncState(this.gameState, this.getHudMatchInfo());
+      this.hud.showNoticeToast('Give Up request sent — waiting for opponent to accept win…', 3200);
+      return;
     }
+
+    if (this.match.type === 'local' || this.match.type === 'pvp-local') {
+      const losingSide = this.gameState.turn;
+      const requesterName = losingSide === 'red' ? (this.match.redLabel || 'Player 1') : (this.match.blackLabel || 'Player 2');
+      const winnerName = losingSide === 'red' ? (this.match.blackLabel || 'Player 2') : (this.match.redLabel || 'Player 1');
+      this.match.incomingGiveUpSide = losingSide;
+      this.hud.showGiveUpModal({
+        title: 'Give Up Request • အရှုံးပေးရန် တောင်းဆိုမှု',
+        message: `${requesterName} wants to give up. ${winnerName}, do you accept the win?`,
+        acceptLabel: `Accept Win (${winnerName})`,
+        declineLabel: 'Decline • ဆက်ကစားမည်'
+      });
+      return;
+    }
+
+    // PvE / Training: confirm before conceding victory to AI
+    this.match.incomingGiveUpSide = this.match.localSide || 'red';
+    this.hud.showGiveUpModal({
+      title: 'Give Up Match • အရှုံးပေးမည်လား',
+      message: `Concede victory to ${this.match.blackLabel || 'AI'}?`,
+      acceptLabel: 'Confirm Give Up',
+      declineLabel: 'Keep Playing'
+    });
+  }
+
+  handleIncomingGiveUpRequest(fromSide) {
+    if (this.gameState.phase !== 'playing') return;
+    if (['checkmate', 'stalemate', 'draw-countdown', 'resign', 'draw-agreed'].includes(this.gameState.status)) return;
+    const losingSide = (fromSide === 'red' || fromSide === 'black')
+      ? fromSide
+      : (this.match.localSide === 'red' ? 'black' : 'red');
+    this.match.incomingGiveUpSide = losingSide;
+    const oppName = losingSide === 'red' ? (this.match.redLabel || 'Player 1') : (this.match.blackLabel || 'Player 2');
+    this.hud.showGiveUpModal({
+      title: 'Give Up Request • အရှုံးပေးရန် တောင်းဆိုမှု',
+      message: `${oppName} wants to give up and concede victory to you. Only you can accept to win this match.`,
+      acceptLabel: 'Accept Win • အနိုင်လက်ခံမည်',
+      declineLabel: 'Decline • ဆက်ကစားမည်'
+    });
+    audio.playSelect();
+  }
+
+  respondToGiveUpModal(accepted) {
+    const losingSide = this.match.incomingGiveUpSide;
+    this.match.incomingGiveUpSide = null;
+    if (!losingSide) return;
+
+    if (this.match.type === 'pvp-online') {
+      this.peer.sendResignResponse(Boolean(accepted), losingSide);
+      if (accepted) {
+        this.finalizeResign(losingSide);
+      } else {
+        this.hud.showNoticeToast('Declined Give Up request — match continues!', 2600);
+      }
+      return;
+    }
+
+    if (accepted) {
+      this.finalizeResign(losingSide);
+    }
+  }
+
+  handleGiveUpResponse({ accepted, losingSide }) {
+    this.match.pendingGiveUpBy = null;
+    if (accepted) {
+      this.finalizeResign(losingSide || this.match.localSide || 'red');
+    } else {
+      this.hud.syncState(this.gameState, this.getHudMatchInfo());
+      this.hud.showNoticeToast('Opponent declined your Give Up request — keep playing!', 3200);
+    }
+  }
+
+  finalizeResign(losingSide) {
+    if (this.gameState.phase !== 'playing') return;
+    if (['checkmate', 'stalemate', 'draw-countdown', 'resign', 'draw-agreed'].includes(this.gameState.status)) return;
+    const resignedSide = (losingSide === 'red' || losingSide === 'black') ? losingSide : (this.match.localSide || 'red');
+    const winnerSide = resignedSide === 'red' ? 'black' : 'red';
+    this.match.pendingGiveUpBy = null;
+    this.match.incomingGiveUpSide = null;
+    this.hud.hideGiveUpModal();
     this.gameState.status = 'resign';
     this.gameState.winner = winnerSide;
     this.selectedSquare = null;

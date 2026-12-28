@@ -257,7 +257,7 @@
           "bgOpacity": 1,
           "text": "#321515",
           "border": "#cfa046",
-          "imgId": null
+          "imgId": "img_my61iqiz_8gbb"
         },
         "active": {
           "bg": "#1b1b1e",
@@ -591,7 +591,7 @@
   },
   "cursor": {
     "preset": "custom",
-    "sizePx": 32,
+    "sizePx": 24,
     "hotspotX": 4,
     "hotspotY": 4,
     "stages": {
@@ -602,19 +602,19 @@
         "hotspotY": 4
       },
       "pointer": {
-        "enabled": true,
+        "enabled": false,
         "imgId": "img_my6bpogp_abd6",
         "hotspotX": 8,
         "hotspotY": 4
       },
       "grab": {
-        "enabled": true,
+        "enabled": false,
         "imgId": "img_my6bpogp_abd6",
         "hotspotX": 16,
         "hotspotY": 16
       },
       "grabbing": {
-        "enabled": true,
+        "enabled": false,
         "imgId": "img_my6bpogp_abd6",
         "hotspotX": 16,
         "hotspotY": 16
@@ -626,7 +626,7 @@
     "heritage-konbaung": "Konbaung"
   },
   "music": {
-    "enabled": true,
+    "enabled": false,
     "source": "files",
     "youtubeUrl": "https://youtube.com/playlist?list=PLLWTWqu7RY1zMGXcUO61ZlzxtikOWltaC&si=Xaai-Sg8vo9HqHNN",
     "youtubeOpacity": 0,
@@ -778,7 +778,9 @@
     }
   ],
   "cameraSettings": {
-    "defaultMatchPreset": "playerRed",
+    "defaultMatchPreset": "perspective3d",
+    "defaultMobileMatchPreset": "perspective3d",
+    "defaultMobileBlackPreset": "playerBlack",
     "transitionDurationMs": 700,
     "transitionEasing": "easeInOutCubic",
     "orbitSpeed": 1,
@@ -789,16 +791,16 @@
         "id": "perspective3d",
         "label": "3D View",
         "ortho": false,
-        "fov": 38,
+        "fov": 33,
         "pos": [
-          0,
-          0.44,
-          0.46
+          -0.008,
+          0.549,
+          0.386
         ],
         "target": [
-          0,
-          0.01,
-          0
+          -0.005,
+          -0.026,
+          0.024
         ]
       },
       "topDown2d": {
@@ -821,16 +823,16 @@
         "id": "playerRed",
         "label": "Red View",
         "ortho": false,
-        "fov": 38,
+        "fov": 35,
         "pos": [
-          -0.011,
-          0.435,
-          0.537
+          -0.008,
+          0.524,
+          0.356
         ],
         "target": [
-          -0.011,
-          -0.031,
-          0.038
+          -0.006,
+          -0.025,
+          0.026
         ]
       },
       "playerBlack": {
@@ -863,6 +865,38 @@
           0,
           0.04,
           0
+        ]
+      },
+      "mobileRed": {
+        "id": "mobileRed",
+        "label": "Mobile Default (P1)",
+        "ortho": false,
+        "fov": 42,
+        "pos": [
+          0,
+          0.46,
+          0.36
+        ],
+        "target": [
+          0,
+          0.01,
+          -0.01
+        ]
+      },
+      "mobileBlack": {
+        "id": "mobileBlack",
+        "label": "Mobile Default (P2)",
+        "ortho": false,
+        "fov": 42,
+        "pos": [
+          0,
+          0.46,
+          -0.36
+        ],
+        "target": [
+          0,
+          0.01,
+          0.01
         ]
       }
     }
@@ -1477,7 +1511,7 @@
     "menuBg": "assets/ui/menubg_Remove_art_and_grid_375382b8.jpg",
     "cursor": "assets/ui/cursor_cursor.png"
   },
-  "exportedAt": "2026-12-27T21:51:23.808Z",
+  "exportedAt": "2026-12-28T17:12:56.487Z",
   "productionAssets": {
     "customPresets": [],
     "perGlbUiEdits": {

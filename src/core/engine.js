@@ -35,7 +35,12 @@ export class SittuyinEngine {
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.renderer.toneMappingExposure = config.lighting.hdri.exposure ?? 1.08;
     this.renderer.shadowMap.enabled = gfx.shadows;
-    this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    this.renderer.shadowMap.type =
+      gfx.shadowType === 'basic'
+        ? THREE.BasicShadowMap
+        : gfx.shadowType === 'pcf'
+          ? THREE.PCFShadowMap
+          : THREE.PCFSoftShadowMap;
 
     this.scene = new THREE.Scene();
     this.scene.background = new THREE.Color(config.lighting.bgColor || '#141414');
@@ -257,9 +262,24 @@ export class SittuyinEngine {
     const dpr = Math.min(window.devicePixelRatio || 1, gfx.maxDpr);
     this.renderer.setPixelRatio(dpr);
     this.renderer.shadowMap.enabled = gfx.shadows;
+    const desiredShadowType =
+      gfx.shadowType === 'basic'
+        ? THREE.BasicShadowMap
+        : gfx.shadowType === 'pcf'
+          ? THREE.PCFShadowMap
+          : THREE.PCFSoftShadowMap;
+    const shadowTypeChanged = this.renderer.shadowMap.type !== desiredShadowType;
+    if (shadowTypeChanged) {
+      this.renderer.shadowMap.type = desiredShadowType;
+      this.scene.traverse((obj) => {
+        if (!obj.isMesh || !obj.material) return;
+        const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+        mats.forEach((m) => { if (m) m.needsUpdate = true; });
+      });
+    }
     [this.lights.key, this.lights.fill, this.lights.rim].forEach((pair) => {
       [pair.dir, pair.spot].forEach((l) => {
-        if (l.shadow.mapSize.width !== gfx.shadowMapSize) {
+        if (l.shadow.mapSize.width !== gfx.shadowMapSize || shadowTypeChanged) {
           l.shadow.mapSize.set(gfx.shadowMapSize, gfx.shadowMapSize);
           if (l.shadow.map) {
             l.shadow.map.dispose();
@@ -268,6 +288,7 @@ export class SittuyinEngine {
         }
       });
     });
+    this.renderer.shadowMap.needsUpdate = true;
     this.applyLighting(this.config.lighting);
     this.resize();
     this.requestRender();

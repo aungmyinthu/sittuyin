@@ -17,6 +17,8 @@ export class PeerMultiplayer {
     this.remoteSetupCommitted = null;
     this.matchFirstTurn = null;
     this._keepAliveTimer = null;
+    this._joinRetryTimer = null;
+    this._joinRetryCount = 0;
   }
 
   generateRoomCode() {
@@ -79,23 +81,43 @@ export class PeerMultiplayer {
     this.localSetupCommitted = null;
     this.remoteSetupCommitted = null;
     this.matchFirstTurn = null;
+    this._joinRetryCount = 0;
 
+    // Immediately let the guest enter the 3D room and wait while connecting!
+    this.callbacks.onJoiningRoom?.({ roomId: this.roomId, localSide: this.localSide, isHost: false });
     this.callbacks.onStatus?.(`Connecting to room ${this.roomId}...`);
     this.peer = new window.Peer();
 
+    const attemptConnect = () => {
+      if (!this.peer || this.peer.destroyed || this.connected) return;
+      try {
+        const conn = this.peer.connect(this.getPeerId(this.roomId), { reliable: true });
+        this.conn = conn;
+        this.bindConnection(conn);
+      } catch {}
+    };
+
     this.peer.on('open', () => {
-      const conn = this.peer.connect(this.getPeerId(this.roomId), { reliable: true });
-      this.conn = conn;
-      this.bindConnection(conn);
+      attemptConnect();
     });
 
     this.peer.on('error', (err) => {
+      // If host hasn't opened the room yet (peer-unavailable), stay in room & auto-retry smoothly!
+      if (err?.type === 'peer-unavailable' && !this.connected && this._joinRetryCount < 45) {
+        this._joinRetryCount++;
+        this.callbacks.onStatus?.(`Waiting for Host in room ${this.roomId}…`);
+        clearTimeout(this._joinRetryTimer);
+        this._joinRetryTimer = setTimeout(() => attemptConnect(), 2500);
+        return;
+      }
       this.callbacks.onError?.(`Unable to join room ${this.roomId}: ${err.message || err.type}`);
     });
   }
 
   bindConnection(conn) {
     conn.on('open', () => {
+      clearTimeout(this._joinRetryTimer);
+      this._joinRetryTimer = null;
       this.connected = true;
       clearInterval(this._keepAliveTimer);
       this._keepAliveTimer = setInterval(() => {
@@ -105,6 +127,15 @@ export class PeerMultiplayer {
       }, 20000);
       if (this.localNickname) {
         this.conn.send({ type: 'hello', nickname: this.localNickname });
+      }
+      // If this player already clicked Ready while waiting in the room before opponent connected, sync it right now!
+      if (this.localSetupCommitted) {
+        const payload = { type: 'setup-commit', pieces: this.localSetupCommitted };
+        if (this.isHost) {
+          if (!this.matchFirstTurn) this.matchFirstTurn = Math.random() < 0.5 ? 'red' : 'black';
+          payload.firstTurn = this.matchFirstTurn;
+        }
+        try { this.conn.send(payload); } catch {}
       }
       this.callbacks.onConnected?.({
         roomId: this.roomId,
@@ -132,6 +163,13 @@ export class PeerMultiplayer {
         this.checkSimultaneousReveal();
       } else if (msg.type === 'move') {
         this.callbacks.onRemoteMove?.(msg.move);
+      } else if (msg.type === 'resign-request') {
+        this.callbacks.onRemoteResignRequest?.(msg.fromSide);
+      } else if (msg.type === 'resign-response') {
+        this.callbacks.onRemoteResignResponse?.({
+          accepted: Boolean(msg.accepted),
+          losingSide: msg.losingSide
+        });
       } else if (msg.type === 'resign') {
         this.callbacks.onRemoteResign?.(msg.side);
       } else if (msg.type === 'restart') {
@@ -191,6 +229,22 @@ export class PeerMultiplayer {
     }
   }
 
+  sendResignRequest(fromSide) {
+    if (this.conn && this.connected) {
+      this.conn.send({ type: 'resign-request', fromSide });
+      return true;
+    }
+    return false;
+  }
+
+  sendResignResponse(accepted, losingSide) {
+    if (this.conn && this.connected) {
+      this.conn.send({ type: 'resign-response', accepted: Boolean(accepted), losingSide });
+      return true;
+    }
+    return false;
+  }
+
   sendRestart() {
     this.localSetupCommitted = null;
     this.remoteSetupCommitted = null;
@@ -201,6 +255,8 @@ export class PeerMultiplayer {
   }
 
   disconnect() {
+    clearTimeout(this._joinRetryTimer);
+    this._joinRetryTimer = null;
     clearInterval(this._keepAliveTimer);
     this._keepAliveTimer = null;
     this.connected = false;

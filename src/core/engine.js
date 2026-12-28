@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { GRAPHICS_PRESETS, CAMERA_PRESETS } from './config.js?v=my7ooznw';
+import { GRAPHICS_PRESETS, CAMERA_PRESETS } from './config.js?v=my7ov2bx';
 
 const CAM_EASINGS = {
   linear: (t) => t,

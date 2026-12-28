@@ -6,7 +6,7 @@ import {
   isInCheck,
   isPromotionSquare,
   hasGeneral
-} from '../rules/sittuyin.js?v=my7ooznw';
+} from '../rules/sittuyin.js?v=my7ov2bx';
 
 const PIECE_VALUES = {
   K: 20000,

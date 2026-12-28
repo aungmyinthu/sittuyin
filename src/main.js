@@ -9,19 +9,19 @@ import {
   syncActivePresetGridCalibration,
   getTransformForPreset,
   syncActivePresetTransform
-} from './core/config.js?v=my7ooznw';
-import { persistence } from './core/persistence.js?v=my7ooznw';
-import { syncAssetCacheVersion, fetchCachedAssetBuffer } from './core/assetCache.js?v=my7ooznw';
-import { SittuyinEngine } from './core/engine.js?v=my7ooznw';
-import { audio } from './core/audio.js?v=my7ooznw';
-import { BackgroundMusicPlayer } from './core/musicPlayer.js?v=my7ooznw';
-import { applyMenuUiStyles, applyGameplayHudStyles, applyCustomCursor, buildScaledCursorDataUrl, initMobileLandscapeGuard, initResponsiveUiAutoFit, fitResponsiveUiToViewport } from './core/uiAppearance.js?v=my7ooznw';
-import { renderLoadingOverlayContent, setLoadingOverlayProgress } from './core/loadingOverlay.js?v=my7ooznw';
-import { SittuyinBoard, worldToSquare } from './assets/board.js?v=my7ooznw';
-import { PieceManager } from './assets/pieces.js?v=my7ooznw';
-import { AssetLoaderRegistry } from './assets/loaders.js?v=my7ooznw';
-import { applySavedGlbUiState, setGlbTextureSlot } from './assets/materialLayers.js?v=my7ooznw';
-import { CaptureAnimationController } from './animation/capture.js?v=my7ooznw';
+} from './core/config.js?v=my7ov2bx';
+import { persistence } from './core/persistence.js?v=my7ov2bx';
+import { syncAssetCacheVersion, fetchCachedAssetBuffer } from './core/assetCache.js?v=my7ov2bx';
+import { SittuyinEngine } from './core/engine.js?v=my7ov2bx';
+import { audio } from './core/audio.js?v=my7ov2bx';
+import { BackgroundMusicPlayer } from './core/musicPlayer.js?v=my7ov2bx';
+import { applyMenuUiStyles, applyGameplayHudStyles, applyCustomCursor, buildScaledCursorDataUrl, initMobileLandscapeGuard, initResponsiveUiAutoFit, fitResponsiveUiToViewport } from './core/uiAppearance.js?v=my7ov2bx';
+import { renderLoadingOverlayContent, setLoadingOverlayProgress } from './core/loadingOverlay.js?v=my7ov2bx';
+import { SittuyinBoard, worldToSquare } from './assets/board.js?v=my7ov2bx';
+import { PieceManager } from './assets/pieces.js?v=my7ov2bx';
+import { AssetLoaderRegistry } from './assets/loaders.js?v=my7ov2bx';
+import { applySavedGlbUiState, setGlbTextureSlot } from './assets/materialLayers.js?v=my7ov2bx';
+import { CaptureAnimationController } from './animation/capture.js?v=my7ov2bx';
 import {
   createInitialGameState,
   createEndgameDrillState,
@@ -35,12 +35,12 @@ import {
   applyMove,
   findKing,
   isInCheck
-} from './rules/sittuyin.js?v=my7ooznw';
-import { recordMatchResult, saveCustomSetup } from './rules/stats.js?v=my7ooznw';
-import { chooseBestMove } from './ai/aiEngine.js?v=my7ooznw';
-import { PeerMultiplayer } from './net/peer.js?v=my7ooznw';
-import { MainMenuUI } from './ui/menu.js?v=my7ooznw';
-import { PlaytestHUD } from './ui/playtestHud.js?v=my7ooznw';
+} from './rules/sittuyin.js?v=my7ov2bx';
+import { recordMatchResult, saveCustomSetup } from './rules/stats.js?v=my7ov2bx';
+import { chooseBestMove } from './ai/aiEngine.js?v=my7ov2bx';
+import { PeerMultiplayer } from './net/peer.js?v=my7ov2bx';
+import { MainMenuUI } from './ui/menu.js?v=my7ov2bx';
+import { PlaytestHUD } from './ui/playtestHud.js?v=my7ov2bx';
 
 const IS_PRODUCTION = document.body.dataset.production === 'true';
 
@@ -209,10 +209,9 @@ class SittuyinStudioApp {
     this.initAIWorker();
 
     this.peer = new PeerMultiplayer({
-      onRoomCreated: ({ roomId, inviteUrl, localSide }) => {
-        // Host enters the 3D game room immediately & waits there with Code + Link copy boxes!
-        this.menuUI.closeModal();
-        this.enterOnlinePvPRoom({ roomId, localSide: localSide || 'red', inviteUrl, connected: false });
+      onRoomCreated: ({ roomId, inviteUrl }) => {
+        // Show Room Code, Invite Link & "Enter Match" button inside the Multiplayer modal first!
+        this.menuUI.showInviteLink(inviteUrl, roomId);
       },
       onJoiningRoom: ({ roomId, localSide }) => {
         // Guest enters the 3D game room immediately while connecting (even if waiting for Host!)
@@ -312,6 +311,14 @@ class SittuyinStudioApp {
       onHostPvP: () => {
         this.peer.setNickname(this.playerNickname);
         this.peer.hostRoom();
+      },
+      onEnterHostedRoom: ({ roomId, inviteUrl }) => {
+        this.enterOnlinePvPRoom({
+          roomId,
+          localSide: 'red',
+          inviteUrl,
+          connected: Boolean(this.peer?.connected)
+        });
       },
       onJoinPvP: (code) => {
         this.peer.setNickname(this.playerNickname);

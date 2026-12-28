@@ -1,12 +1,12 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { METRIC, PLAYER_SHADER_PRESETS, createDefaultConfig } from '../core/config.js?v=my7ooznw';
-import { persistence } from '../core/persistence.js?v=my7ooznw';
-import { syncAssetCacheVersion, fetchCachedAssetBuffer } from '../core/assetCache.js?v=my7ooznw';
-import { applyCustomCursor, buildScaledCursorDataUrl, loadGoogleFont } from '../core/uiAppearance.js?v=my7ooznw';
-import { PieceManager, parsePieceSlotKey } from '../assets/pieces.js?v=my7ooznw';
-import { AssetLoaderRegistry } from '../assets/loaders.js?v=my7ooznw';
-import { PIECE_CODEX, FAMOUS_BURMESE_STRATEGIES } from './data.js?v=my7ooznw';
+import { METRIC, PLAYER_SHADER_PRESETS, createDefaultConfig } from '../core/config.js?v=my7ov2bx';
+import { persistence } from '../core/persistence.js?v=my7ov2bx';
+import { syncAssetCacheVersion, fetchCachedAssetBuffer } from '../core/assetCache.js?v=my7ov2bx';
+import { applyCustomCursor, buildScaledCursorDataUrl, loadGoogleFont } from '../core/uiAppearance.js?v=my7ov2bx';
+import { PieceManager, parsePieceSlotKey } from '../assets/pieces.js?v=my7ov2bx';
+import { AssetLoaderRegistry } from '../assets/loaders.js?v=my7ov2bx';
+import { PIECE_CODEX, FAMOUS_BURMESE_STRATEGIES } from './data.js?v=my7ov2bx';
 
 class Codex3DViewer {
   constructor(canvas) {

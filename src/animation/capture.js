@@ -1,7 +1,7 @@
 import * as THREE from 'three';
-import { squareToWorld } from '../assets/board.js?v=my7ooznw';
-import { METRIC } from '../core/config.js?v=my7ooznw';
-import { audio } from '../core/audio.js?v=my7ooznw';
+import { squareToWorld } from '../assets/board.js?v=my7ov2bx';
+import { METRIC } from '../core/config.js?v=my7ov2bx';
+import { audio } from '../core/audio.js?v=my7ov2bx';
 
 // Smooth cinematic easing library
 const EASINGS = {

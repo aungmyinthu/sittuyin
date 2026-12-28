@@ -1,4 +1,4 @@
-import { METRIC } from '../core/config.js?v=my7ooznw';
+import { METRIC } from '../core/config.js?v=my7ov2bx';
 
 export const FILES = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'];
 

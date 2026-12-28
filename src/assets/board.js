@@ -1,18 +1,18 @@
 import * as THREE from 'three';
-import { METRIC, PLAYER_SHADER_PRESETS } from '../core/config.js?v=my7ooznw';
+import { METRIC, PLAYER_SHADER_PRESETS } from '../core/config.js?v=my7ov2bx';
 import {
   generateBoardTextureSet,
   getProceduralShaderTextures,
   ensureCleanUVs,
   applyPbrAndUvToMaterial
-} from './textures.js?v=my7ooznw';
-import { computeMeshBoundingBox } from './loaders.js?v=my7ooznw';
+} from './textures.js?v=my7ov2bx';
+import { computeMeshBoundingBox } from './loaders.js?v=my7ov2bx';
 import {
   captureGlbMaterials,
   resolveNativeMaterial,
   resolveMasterOverlayMaterial,
   syncAllCachedOverlaysForKey
-} from './materialLayers.js?v=my7ooznw';
+} from './materialLayers.js?v=my7ov2bx';
 
 // Dynamic calibrated grid parameters (synced with config.gridCalibration)
 const _gridCal = {

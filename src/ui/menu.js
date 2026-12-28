@@ -3,12 +3,12 @@ import {
   METRIC,
   PLAYER_SHADER_PRESETS,
   PLAYER_COLOR_PRESETS
-} from '../core/config.js?v=my7ooznw';
-import { icon } from '../core/icons.js?v=my7ooznw';
-import { fitResponsiveUiToViewport } from '../core/uiAppearance.js?v=my7ooznw';
-import { loadStats, resetStats, loadCustomSetups, formatMatchMoveLogTxt } from '../rules/stats.js?v=my7ooznw';
-import { CLASSIC_FORMATIONS } from '../rules/sittuyin.js?v=my7ooznw';
-import { PIECE_CODEX, FAMOUS_BURMESE_STRATEGIES } from '../codex/data.js?v=my7ooznw';
+} from '../core/config.js?v=my7ov2bx';
+import { icon } from '../core/icons.js?v=my7ov2bx';
+import { fitResponsiveUiToViewport } from '../core/uiAppearance.js?v=my7ov2bx';
+import { loadStats, resetStats, loadCustomSetups, formatMatchMoveLogTxt } from '../rules/stats.js?v=my7ov2bx';
+import { CLASSIC_FORMATIONS } from '../rules/sittuyin.js?v=my7ov2bx';
+import { PIECE_CODEX, FAMOUS_BURMESE_STRATEGIES } from '../codex/data.js?v=my7ov2bx';
 
 export function renderAppearanceSettingsBody({ config, modelPresets }) {
   const redCfg = config.playerThemes.red;
@@ -705,7 +705,7 @@ export class MainMenuUI {
       setTimeout(() => { btn.innerHTML = prev; }, 1600);
     };
     area.innerHTML = `
-      <div class="invite-code">Room Ready • Waiting for Player 2…</div>
+      <div class="invite-code">Room Ready • Share Code or Link, then Enter Match</div>
       <div class="invite-copy-field">
         <span class="invite-field-lbl">Room Code Only</span>
         <div class="join-row">
@@ -720,11 +720,16 @@ export class MainMenuUI {
           <button class="ed-btn" id="pvp-copy-link-btn">${icon('copy', 13)} Copy Link</button>
         </div>
       </div>
+      <button class="menu-btn primary full-width mt-12" id="pvp-enter-match-btn">${icon('play', 16)} Enter Match</button>
     `;
     area.querySelector('#pvp-copy-code-btn')?.addEventListener('click', (e) => copyHelper(roomId, e.currentTarget));
     area.querySelector('#pvp-copy-link-btn')?.addEventListener('click', (e) => copyHelper(inviteUrl, e.currentTarget));
     area.querySelector('#pvp-code-val')?.addEventListener('click', (e) => e.currentTarget.select());
     area.querySelector('#pvp-url-val')?.addEventListener('click', (e) => e.currentTarget.select());
+    area.querySelector('#pvp-enter-match-btn')?.addEventListener('click', () => {
+      this.closeModal();
+      this.cb.onEnterHostedRoom?.({ roomId, inviteUrl });
+    });
   }
 
   bindEvents() {

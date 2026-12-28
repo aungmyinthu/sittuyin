@@ -1,8 +1,8 @@
-import { METRIC } from '../core/config.js?v=my7ooznw';
-import { icon } from '../core/icons.js?v=my7ooznw';
-import { audio } from '../core/audio.js?v=my7ooznw';
-import { fitResponsiveUiToViewport } from '../core/uiAppearance.js?v=my7ooznw';
-import { renderAppearanceSettingsBody, bindAppearanceSettingsEvents } from './menu.js?v=my7ooznw';
+import { METRIC } from '../core/config.js?v=my7ov2bx';
+import { icon } from '../core/icons.js?v=my7ov2bx';
+import { audio } from '../core/audio.js?v=my7ov2bx';
+import { fitResponsiveUiToViewport } from '../core/uiAppearance.js?v=my7ov2bx';
+import { renderAppearanceSettingsBody, bindAppearanceSettingsEvents } from './menu.js?v=my7ov2bx';
 
 function formatClock(seconds) {
   const s = Math.max(0, Math.floor(seconds));
@@ -151,7 +151,7 @@ export class PlaytestHUD {
         <!-- OPTIONAL SIDEBAR SLOT FOR CAMERA BAR WHEN LAYOUT = 'sidebar' -->
         <div class="hud-sidebar-cam-slot" id="hud-sidebar-cam-slot"></div>
 
-        <div class="movelog-actions">
+        <div class="movelog-actions" id="hud-movelog-actions">
           <button class="hud-chip hidden" id="hud-btn-hint">${icon('sparkles', 12)} Hint</button>
           <button class="hud-chip" id="hud-btn-undo">${icon('undo', 12)} Undo</button>
           <button class="hud-chip" id="hud-btn-restart">${icon('refresh', 12)} Restart</button>
@@ -915,6 +915,16 @@ export class PlaytestHUD {
 
     const go = this.el.querySelector('#hud-gameover');
     const isEnded = ['checkmate', 'resign', 'stalemate', 'draw-countdown', 'draw-agreed'].includes(state.status);
+    const actionsRow = this.el.querySelector('#hud-movelog-actions');
+    const undoBtn = this.el.querySelector('#hud-btn-undo');
+    const restartBtn = this.el.querySelector('#hud-btn-restart');
+    const isOnlinePvp = matchInfo.matchType === 'pvp-online';
+
+    // Hide Undo & Restart in Online Multiplayer so matches cannot be unilaterally undone or reset mid-game
+    if (undoBtn) undoBtn.classList.toggle('hidden', isOnlinePvp);
+    if (restartBtn) restartBtn.classList.toggle('hidden', isOnlinePvp);
+    if (actionsRow) actionsRow.classList.toggle('hidden', isOnlinePvp && !showHint);
+
     const giveUpRow = this.el.querySelector('#hud-giveup-row');
     const resignBtn = this.el.querySelector('#hud-btn-resign');
     const resignBtnBtm = this.el.querySelector('#hud-btn-resign-btm');

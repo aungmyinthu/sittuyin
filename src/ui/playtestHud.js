@@ -1,8 +1,8 @@
-import { METRIC } from '../core/config.js';
-import { icon } from '../core/icons.js';
-import { audio } from '../core/audio.js';
-import { fitResponsiveUiToViewport } from '../core/uiAppearance.js';
-import { renderAppearanceSettingsBody, bindAppearanceSettingsEvents } from './menu.js';
+import { METRIC } from '../core/config.js?v=my7ooznw';
+import { icon } from '../core/icons.js?v=my7ooznw';
+import { audio } from '../core/audio.js?v=my7ooznw';
+import { fitResponsiveUiToViewport } from '../core/uiAppearance.js?v=my7ooznw';
+import { renderAppearanceSettingsBody, bindAppearanceSettingsEvents } from './menu.js?v=my7ooznw';
 
 function formatClock(seconds) {
   const s = Math.max(0, Math.floor(seconds));
@@ -173,6 +173,7 @@ export class PlaytestHUD {
           <span class="hud-vsep"></span>
           <button class="hud-chip active" id="hud-btn-rings" title="Toggle Suggestion Rings (H)">${icon('ring', 13)} Rings</button>
           <button class="hud-chip active" id="hud-btn-log-toggle-btm" title="Toggle Game Sidebar (L)">${icon('panelRight', 13)} Panel</button>
+          <button class="hud-chip danger hidden" id="hud-btn-resign-btm" title="Request Opponent to Accept Win (Give Up)">Give Up</button>
           <span class="hud-vsep"></span>
           <span class="hud-gfx-group" role="group" aria-label="3D Render Quality">
             <button class="hud-chip" data-hud-gfx="LOW" title="Low 3D Quality — Best FPS for mobile &amp; low-end devices">Low</button>
@@ -493,6 +494,7 @@ export class PlaytestHUD {
       this._onSelectResultPart?.(part);
     });
     this.el.querySelector('#hud-btn-resign').addEventListener('click', () => this.cb.onResign?.());
+    this.el.querySelector('#hud-btn-resign-btm')?.addEventListener('click', () => this.cb.onResign?.());
     this.el.querySelector('#hud-giveup-accept')?.addEventListener('click', () => {
       this.hideGiveUpModal();
       this.cb.onRespondGiveUp?.(true);
@@ -915,8 +917,9 @@ export class PlaytestHUD {
     const isEnded = ['checkmate', 'resign', 'stalemate', 'draw-countdown', 'draw-agreed'].includes(state.status);
     const giveUpRow = this.el.querySelector('#hud-giveup-row');
     const resignBtn = this.el.querySelector('#hud-btn-resign');
+    const resignBtnBtm = this.el.querySelector('#hud-btn-resign-btm');
 
-    // Show "Give Up" throughout active play — requests the other player to accept victory
+    // Show "Give Up" throughout active play — in BOTH sidebar and bottom-left Gear tray (always reachable on Mobile!)
     const showGiveUp = state.phase === 'playing' && !isEnded;
     const isPendingLocalGiveUp = Boolean(pendingGiveUpBy && (matchInfo.matchType !== 'pvp-online' || pendingGiveUpBy === localSetupSide));
 
@@ -926,6 +929,11 @@ export class PlaytestHUD {
       resignBtn.textContent = isPendingLocalGiveUp
         ? 'Waiting for Opponent to Accept…'
         : 'Give Up • အရှုံးပေးမည်';
+    }
+    if (resignBtnBtm) {
+      resignBtnBtm.classList.toggle('hidden', !showGiveUp);
+      resignBtnBtm.disabled = !showGiveUp || isPendingLocalGiveUp;
+      resignBtnBtm.textContent = isPendingLocalGiveUp ? 'Waiting…' : 'Give Up';
     }
 
     if (isEnded) {
@@ -957,6 +965,7 @@ export class PlaytestHUD {
             : 'Stalemate — no legal moves remaining.';
       }
       this.renderResultCardContent(kind, { titleOverride: titleText, subOverride: subText });
+      requestAnimationFrame(() => fitResponsiveUiToViewport());
     } else if (!this._resultPreviewMode) {
       go.classList.add('hidden');
     }

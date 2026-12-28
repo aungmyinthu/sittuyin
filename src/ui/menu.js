@@ -3,12 +3,12 @@ import {
   METRIC,
   PLAYER_SHADER_PRESETS,
   PLAYER_COLOR_PRESETS
-} from '../core/config.js';
-import { icon } from '../core/icons.js';
-import { fitResponsiveUiToViewport } from '../core/uiAppearance.js';
-import { loadStats, resetStats, loadCustomSetups, formatMatchMoveLogTxt } from '../rules/stats.js';
-import { CLASSIC_FORMATIONS } from '../rules/sittuyin.js';
-import { PIECE_CODEX, FAMOUS_BURMESE_STRATEGIES } from '../codex/data.js';
+} from '../core/config.js?v=my7ooznw';
+import { icon } from '../core/icons.js?v=my7ooznw';
+import { fitResponsiveUiToViewport } from '../core/uiAppearance.js?v=my7ooznw';
+import { loadStats, resetStats, loadCustomSetups, formatMatchMoveLogTxt } from '../rules/stats.js?v=my7ooznw';
+import { CLASSIC_FORMATIONS } from '../rules/sittuyin.js?v=my7ooznw';
+import { PIECE_CODEX, FAMOUS_BURMESE_STRATEGIES } from '../codex/data.js?v=my7ooznw';
 
 export function renderAppearanceSettingsBody({ config, modelPresets }) {
   const redCfg = config.playerThemes.red;

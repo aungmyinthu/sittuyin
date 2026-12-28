@@ -19,6 +19,9 @@ export class PeerMultiplayer {
     this._keepAliveTimer = null;
     this._joinRetryTimer = null;
     this._joinRetryCount = 0;
+    this._resignReqTimer = null;
+    this._resignRespTimer = null;
+    this._lastSeenResignReqId = null;
   }
 
   generateRoomCode() {
@@ -164,18 +167,36 @@ export class PeerMultiplayer {
       } else if (msg.type === 'move') {
         this.callbacks.onRemoteMove?.(msg.move);
       } else if (msg.type === 'resign-request') {
-        this.callbacks.onRemoteResignRequest?.(msg.fromSide);
+        // Acknowledge receipt immediately so requester stops retrying
+        try { this.conn?.send({ type: 'resign-request-ack', reqId: msg.reqId || null }); } catch {}
+        if (msg.reqId && msg.reqId === this._lastSeenResignReqId) return;
+        this._lastSeenResignReqId = msg.reqId || Date.now();
+        this.callbacks.onRemoteResignRequest?.(msg.fromSide, msg.reqId || null);
+      } else if (msg.type === 'resign-request-ack') {
+        clearInterval(this._resignReqTimer);
+        this._resignReqTimer = null;
       } else if (msg.type === 'resign-response') {
+        try { this.conn?.send({ type: 'resign-response-ack', reqId: msg.reqId || null }); } catch {}
+        clearInterval(this._resignReqTimer);
+        this._resignReqTimer = null;
         this.callbacks.onRemoteResignResponse?.({
           accepted: Boolean(msg.accepted),
           losingSide: msg.losingSide
         });
+      } else if (msg.type === 'resign-response-ack') {
+        clearInterval(this._resignRespTimer);
+        this._resignRespTimer = null;
       } else if (msg.type === 'resign') {
         this.callbacks.onRemoteResign?.(msg.side);
       } else if (msg.type === 'restart') {
         this.localSetupCommitted = null;
         this.remoteSetupCommitted = null;
         this.matchFirstTurn = null;
+        this._lastSeenResignReqId = null;
+        clearInterval(this._resignReqTimer);
+        clearInterval(this._resignRespTimer);
+        this._resignReqTimer = null;
+        this._resignRespTimer = null;
         this.callbacks.onRemoteRestart?.();
       }
     });
@@ -230,25 +251,53 @@ export class PeerMultiplayer {
   }
 
   sendResignRequest(fromSide) {
-    if (this.conn && this.connected) {
-      this.conn.send({ type: 'resign-request', fromSide });
-      return true;
-    }
-    return false;
+    if (!this.conn || !this.connected) return false;
+    const reqId = `rg_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
+    const payload = { type: 'resign-request', fromSide, reqId };
+    try { this.conn.send(payload); } catch {}
+    // Retry twice until ACK arrives so mobile WebRTC hiccups never drop the prompt
+    clearInterval(this._resignReqTimer);
+    let attempts = 0;
+    this._resignReqTimer = setInterval(() => {
+      attempts++;
+      if (!this.conn || !this.connected || attempts > 3) {
+        clearInterval(this._resignReqTimer);
+        this._resignReqTimer = null;
+        return;
+      }
+      try { this.conn.send(payload); } catch {}
+    }, 1200);
+    return true;
   }
 
   sendResignResponse(accepted, losingSide) {
-    if (this.conn && this.connected) {
-      this.conn.send({ type: 'resign-response', accepted: Boolean(accepted), losingSide });
-      return true;
-    }
-    return false;
+    if (!this.conn || !this.connected) return false;
+    const reqId = `rr_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
+    const payload = { type: 'resign-response', accepted: Boolean(accepted), losingSide, reqId };
+    try { this.conn.send(payload); } catch {}
+    clearInterval(this._resignRespTimer);
+    let attempts = 0;
+    this._resignRespTimer = setInterval(() => {
+      attempts++;
+      if (!this.conn || !this.connected || attempts > 3) {
+        clearInterval(this._resignRespTimer);
+        this._resignRespTimer = null;
+        return;
+      }
+      try { this.conn.send(payload); } catch {}
+    }, 900);
+    return true;
   }
 
   sendRestart() {
     this.localSetupCommitted = null;
     this.remoteSetupCommitted = null;
     this.matchFirstTurn = null;
+    this._lastSeenResignReqId = null;
+    clearInterval(this._resignReqTimer);
+    clearInterval(this._resignRespTimer);
+    this._resignReqTimer = null;
+    this._resignRespTimer = null;
     if (this.conn && this.connected) {
       this.conn.send({ type: 'restart' });
     }
@@ -259,6 +308,11 @@ export class PeerMultiplayer {
     this._joinRetryTimer = null;
     clearInterval(this._keepAliveTimer);
     this._keepAliveTimer = null;
+    clearInterval(this._resignReqTimer);
+    clearInterval(this._resignRespTimer);
+    this._resignReqTimer = null;
+    this._resignRespTimer = null;
+    this._lastSeenResignReqId = null;
     this.connected = false;
     try { this.conn?.close(); } catch {}
     try { this.peer?.destroy(); } catch {}

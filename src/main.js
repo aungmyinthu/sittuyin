@@ -9,19 +9,19 @@ import {
   syncActivePresetGridCalibration,
   getTransformForPreset,
   syncActivePresetTransform
-} from './core/config.js';
-import { persistence } from './core/persistence.js';
-import { syncAssetCacheVersion, fetchCachedAssetBuffer } from './core/assetCache.js';
-import { SittuyinEngine } from './core/engine.js';
-import { audio } from './core/audio.js';
-import { BackgroundMusicPlayer } from './core/musicPlayer.js';
-import { applyMenuUiStyles, applyGameplayHudStyles, applyCustomCursor, buildScaledCursorDataUrl, initMobileLandscapeGuard, initResponsiveUiAutoFit, fitResponsiveUiToViewport } from './core/uiAppearance.js';
-import { renderLoadingOverlayContent, setLoadingOverlayProgress } from './core/loadingOverlay.js';
-import { SittuyinBoard, worldToSquare } from './assets/board.js';
-import { PieceManager } from './assets/pieces.js';
-import { AssetLoaderRegistry } from './assets/loaders.js';
-import { applySavedGlbUiState, setGlbTextureSlot } from './assets/materialLayers.js';
-import { CaptureAnimationController } from './animation/capture.js';
+} from './core/config.js?v=my7ooznw';
+import { persistence } from './core/persistence.js?v=my7ooznw';
+import { syncAssetCacheVersion, fetchCachedAssetBuffer } from './core/assetCache.js?v=my7ooznw';
+import { SittuyinEngine } from './core/engine.js?v=my7ooznw';
+import { audio } from './core/audio.js?v=my7ooznw';
+import { BackgroundMusicPlayer } from './core/musicPlayer.js?v=my7ooznw';
+import { applyMenuUiStyles, applyGameplayHudStyles, applyCustomCursor, buildScaledCursorDataUrl, initMobileLandscapeGuard, initResponsiveUiAutoFit, fitResponsiveUiToViewport } from './core/uiAppearance.js?v=my7ooznw';
+import { renderLoadingOverlayContent, setLoadingOverlayProgress } from './core/loadingOverlay.js?v=my7ooznw';
+import { SittuyinBoard, worldToSquare } from './assets/board.js?v=my7ooznw';
+import { PieceManager } from './assets/pieces.js?v=my7ooznw';
+import { AssetLoaderRegistry } from './assets/loaders.js?v=my7ooznw';
+import { applySavedGlbUiState, setGlbTextureSlot } from './assets/materialLayers.js?v=my7ooznw';
+import { CaptureAnimationController } from './animation/capture.js?v=my7ooznw';
 import {
   createInitialGameState,
   createEndgameDrillState,
@@ -35,12 +35,12 @@ import {
   applyMove,
   findKing,
   isInCheck
-} from './rules/sittuyin.js';
-import { recordMatchResult, saveCustomSetup } from './rules/stats.js';
-import { chooseBestMove } from './ai/aiEngine.js';
-import { PeerMultiplayer } from './net/peer.js';
-import { MainMenuUI } from './ui/menu.js';
-import { PlaytestHUD } from './ui/playtestHud.js';
+} from './rules/sittuyin.js?v=my7ooznw';
+import { recordMatchResult, saveCustomSetup } from './rules/stats.js?v=my7ooznw';
+import { chooseBestMove } from './ai/aiEngine.js?v=my7ooznw';
+import { PeerMultiplayer } from './net/peer.js?v=my7ooznw';
+import { MainMenuUI } from './ui/menu.js?v=my7ooznw';
+import { PlaytestHUD } from './ui/playtestHud.js?v=my7ooznw';
 
 const IS_PRODUCTION = document.body.dataset.production === 'true';
 
@@ -2170,8 +2170,9 @@ class SittuyinStudioApp {
   }
 
   handleIncomingGiveUpRequest(fromSide) {
-    if (this.gameState.phase !== 'playing') return;
     if (['checkmate', 'stalemate', 'draw-countdown', 'resign', 'draw-agreed'].includes(this.gameState.status)) return;
+    // Ensure phase is playing if both sides already finished setup
+    if (this.gameState.phase !== 'playing') this.gameState.phase = 'playing';
     const losingSide = (fromSide === 'red' || fromSide === 'black')
       ? fromSide
       : (this.match.localSide === 'red' ? 'black' : 'red');
@@ -2183,7 +2184,7 @@ class SittuyinStudioApp {
       acceptLabel: 'Accept Win • အနိုင်လက်ခံမည်',
       declineLabel: 'Decline • ဆက်ကစားမည်'
     });
-    audio.playSelect();
+    audio.playCheck();
   }
 
   respondToGiveUpModal(accepted) {
@@ -2217,8 +2218,8 @@ class SittuyinStudioApp {
   }
 
   finalizeResign(losingSide) {
-    if (this.gameState.phase !== 'playing') return;
     if (['checkmate', 'stalemate', 'draw-countdown', 'resign', 'draw-agreed'].includes(this.gameState.status)) return;
+    if (this.gameState.phase !== 'playing') this.gameState.phase = 'playing';
     const resignedSide = (losingSide === 'red' || losingSide === 'black') ? losingSide : (this.match.localSide || 'red');
     const winnerSide = resignedSide === 'red' ? 'black' : 'red';
     this.match.pendingGiveUpBy = null;

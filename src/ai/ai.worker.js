@@ -1,6 +1,6 @@
 // Offline Web Worker AI — wraps shared chooseBestMove engine for off-thread execution
-import { CLASSIC_FORMATIONS, mirrorFormationForBlack } from '../rules/sittuyin.js';
-import { chooseBestMove } from './aiEngine.js';
+import { CLASSIC_FORMATIONS, mirrorFormationForBlack } from '../rules/sittuyin.js?v=my7ooznw';
+import { chooseBestMove } from './aiEngine.js?v=my7ooznw';
 
 self.onmessage = (e) => {
   const { type, state, difficulty, side, requestId } = e.data || {};

@@ -2191,6 +2191,20 @@ body.is-mobile-ui .hud-movelog {
   width: 192px !important;
   max-width: 42vw;
   border-radius: 12px;
+  overflow-y: auto;
+}
+body.is-mobile-ui .hud-movelog-section {
+  min-height: 44px;
+}
+body.is-mobile-ui .movelog-actions {
+  flex-shrink: 0;
+}
+body.is-mobile-ui .movelog-actions.match-end-actions {
+  padding: 5px 7px 7px;
+}
+body.is-mobile-ui .movelog-actions.match-end-actions .hud-chip {
+  padding: 5px 8px;
+  font-size: 10.5px;
 }
 body.is-mobile-ui .hud-overlay.hud-dock-left .hud-movelog {
   left: 8px;
@@ -2433,7 +2447,11 @@ body.is-mobile-ui .player-theme-grid {
   color: #fde68a;
 }
 
-/* GIVE UP REQUEST CONFIRMATION MODAL */
+/* GIVE UP REQUEST CONFIRMATION MODAL (Always highest z-index across Desktop, Tablet & Mobile) */
+#hud-giveup-modal {
+  z-index: 95 !important;
+  pointer-events: auto !important;
+}
 .hud-giveup-box {
   max-width: 420px;
 }
@@ -2452,6 +2470,19 @@ body.is-mobile-ui .player-theme-grid {
   flex: 1;
   min-width: 140px;
   justify-content: center;
+}
+body.is-mobile-ui .hud-giveup-box {
+  max-width: min(390px, 92vw);
+}
+body.is-mobile-ui .hud-giveup-msg {
+  margin: 0 0 10px;
+  font-size: 12px;
+  line-height: 1.45;
+}
+body.is-mobile-ui .hud-giveup-btns .menu-btn {
+  padding: 9px 12px;
+  font-size: 12px;
+  min-width: 120px;
 }
 
 body.is-mobile-ui .pvp-pin-row {

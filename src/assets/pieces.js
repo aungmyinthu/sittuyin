@@ -1,18 +1,18 @@
 import * as THREE from 'three';
-import { METRIC, PLAYER_SHADER_PRESETS, MODEL_SET_PRESETS } from '../core/config.js';
-import { squareToWorld, getGridCalibration } from './board.js';
+import { METRIC, PLAYER_SHADER_PRESETS, MODEL_SET_PRESETS } from '../core/config.js?v=my7ooznw';
+import { squareToWorld, getGridCalibration } from './board.js?v=my7ooznw';
 import {
   getProceduralShaderTextures,
   ensureCleanUVs,
   applyPbrAndUvToMaterial
-} from './textures.js';
-import { computeMeshBoundingBox } from './loaders.js';
+} from './textures.js?v=my7ooznw';
+import { computeMeshBoundingBox } from './loaders.js?v=my7ooznw';
 import {
   captureGlbMaterials,
   resolveNativeMaterial,
   resolveMasterOverlayMaterial,
   syncAllCachedOverlaysForKey
-} from './materialLayers.js';
+} from './materialLayers.js?v=my7ooznw';
 
 function createLathe(points2D, segments = 20) {
   const pts = points2D.map(([r, y]) => new THREE.Vector2(r, y));
